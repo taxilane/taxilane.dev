@@ -63,7 +63,7 @@ export type LandingCopy = {
     releasesLink: string;
     copy: string;
     copied: string;
-    nameNote: string;
+    windowsNote: string;
     allOptions: string;
   };
   footer: {
@@ -172,8 +172,8 @@ export const landing: Record<Locale, LandingCopy> = {
       releasesLink: 'Latest release',
       copy: 'Copy',
       copied: 'Copied',
-      nameNote:
-        'The packages are still published as shogunai until the new name ships in a release.',
+      windowsNote:
+        'The winget package is on its way. Until then, use Scoop or the .msi from the latest release.',
       allOptions: 'All installation options',
     },
     footer: {
@@ -280,8 +280,8 @@ export const landing: Record<Locale, LandingCopy> = {
       releasesLink: 'Última versión',
       copy: 'Copiar',
       copied: 'Copiado',
-      nameNote:
-        'Los paquetes se siguen publicando como shogunai hasta que el nuevo nombre salga en una versión.',
+      windowsNote:
+        'El paquete de winget está en camino. Mientras tanto, usa Scoop o el .msi de la última versión.',
       allOptions: 'Todas las opciones de instalación',
     },
     footer: {

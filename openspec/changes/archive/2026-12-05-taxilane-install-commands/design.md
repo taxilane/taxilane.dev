@@ -8,7 +8,7 @@ The landing's install commands live in `src/data/install.ts`, its copy in `src/i
 
 ### Drop winget instead of showing a command that fails
 
-`CiroFeliu.Taxilane` isn't in winget yet, and a visitor copying a command that answers "No package found" loses trust in the rest. The Windows tab keeps Scoop, and the note under the tabs points to the `.msi` of the latest release. When the package is published, a follow-up adds the command back.
+`CiroFeliu.Taxilane` isn't in winget yet, and a visitor copying a command that answers "No package found" loses trust in the rest. The Windows tab keeps Scoop, and a note in that tab points to the `.msi` of the latest release, next to its link. The note only concerns Windows, so it isn't shown in the other tabs. When the package is published, a follow-up adds the command back.
 
 ### Merge after the release
 

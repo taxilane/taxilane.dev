@@ -19,7 +19,14 @@ const releasesUrlWith = (env: NodeJS.ProcessEnv) =>
 
 test('releases URL defaults to the product repository', () => {
   const { DOCS_REPOSITORY, ...env } = process.env;
-  assert.equal(releasesUrlWith(env), 'https://github.com/CiroFeliu/ShogunAi/releases/latest');
+  assert.equal(releasesUrlWith(env), 'https://github.com/CiroFeliu/Taxilane/releases/latest');
+});
+
+test('releases URL treats an empty DOCS_REPOSITORY as unset', () => {
+  assert.equal(
+    releasesUrlWith({ ...process.env, DOCS_REPOSITORY: ' ' }),
+    'https://github.com/CiroFeliu/Taxilane/releases/latest',
+  );
 });
 
 test('releases URL follows DOCS_REPOSITORY', () => {
@@ -33,4 +40,12 @@ test('every install method has a command and a unique id', () => {
   const methods = [...macOsMethods, ...windowsMethods];
   assert.equal(new Set(methods.map((method) => method.id)).size, methods.length);
   for (const method of methods) assert.notEqual(method.command.trim(), '');
+});
+
+test('windows offers no winget command until its package is published', () => {
+  assert.equal(windowsMethods.some((method) => method.id === 'winget'), false);
+});
+
+test('no install command names the former package names', () => {
+  for (const method of [...macOsMethods, ...windowsMethods]) assert.doesNotMatch(method.command, /shogun/i);
 });

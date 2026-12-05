@@ -51,13 +51,14 @@ const tabs = [
           <CommandBlock method={method} copyLabel={copy.copy} copiedLabel={copy.copied} />
         ))
       }
+      <p class="note">{copy.windowsNote}</p>
+      <a class="release-link" href={releasesUrl}>{copy.releasesLink}</a>
     </div>
     <div class="panel panel-linux">
       <p>{copy.linuxBody}</p>
       <a class="release-link" href={releasesUrl}>{copy.releasesLink}</a>
     </div>
   </div>
-  <p class="note">{copy.nameNote}</p>
   <a class="all-options" href={installationPath(locale)}>{copy.allOptions} →</a>
   <CopyButtons />
 </section>
@@ -120,9 +121,13 @@ const tabs = [
     font-weight: 600;
   }
 
+  .all-options {
+    display: inline-block;
+    margin-top: 1.25rem;
+  }
+
   .note {
-    max-width: 44rem;
-    margin: 1.25rem 0 0.75rem;
+    margin: 0.75rem 0;
     color: var(--sl-color-gray-3);
     font-size: 0.9rem;
   }
