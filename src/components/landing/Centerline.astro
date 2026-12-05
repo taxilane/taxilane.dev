@@ -1,16 +1,148 @@
-<div class="centerline" aria-hidden="true"></div>
+---
+interface Props {
+  westbound?: boolean;
+  nearPageEnd?: boolean;
+}
+
+const { westbound = false, nearPageEnd = false } = Astro.props;
+---
+
+<div class:list={['centerline', { westbound, 'near-page-end': nearPageEnd }]} aria-hidden="true">
+  <div class="runway">
+    <svg class="plane" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+      <g class="body">
+        <path d="M28 46 L14 25 Q11 23 8.5 25 L13 46 Z"></path>
+        <path d="M28 54 L14 75 Q11 77 8.5 75 L13 54 Z"></path>
+        <path d="M80 44 L49 5 Q44 2 40 5 L46 44 Z"></path>
+        <path d="M80 56 L49 95 Q44 98 40 95 L46 56 Z"></path>
+        <path d="M14 46 L94 43 C108 43 116 46.5 117.5 50 C116 53.5 108 57 94 57 L14 54 C9 54 4 52 4 50 C4 48 9 46 14 46 Z"></path>
+      </g>
+      <g class="trim">
+        <rect x="58" y="21.5" width="17" height="8.5" rx="4.25"></rect>
+        <rect x="58" y="70" width="17" height="8.5" rx="4.25"></rect>
+        <rect x="3" y="48.8" width="24" height="2.4" rx="1.2"></rect>
+      </g>
+      <g class="detail">
+        <ellipse cx="74.2" cy="25.75" rx="1.4" ry="3.1"></ellipse>
+        <ellipse cx="74.2" cy="74.25" rx="1.4" ry="3.1"></ellipse>
+        <path d="M103 45.5 Q110 46.5 112.5 50 Q110 53.5 103 54.5 Q101.5 50 103 45.5 Z"></path>
+        <path class="seam" d="M50 42 L41.5 9 M50 58 L41.5 91 M15.5 45 L11 30 M15.5 55 L11 70 M30 48 H92 M30 52 H92"></path>
+      </g>
+    </svg>
+  </div>
+</div>
 
 <style>
   .centerline {
+    --plane-length: 5rem;
+    --plane-span: calc(var(--plane-length) * 5 / 6);
+    position: relative;
     height: 4px;
     width: calc(100% - 3rem);
     max-width: 69rem;
     margin: 0 auto;
+    overflow-x: clip;
+    view-timeline: --centerline block;
+    --edge: var(--taxilane-mark-edge);
+  }
+
+  .centerline::before,
+  .plane {
+    filter: drop-shadow(0 1px 0 var(--edge)) drop-shadow(0 -1px 0 var(--edge))
+      drop-shadow(1px 0 0 var(--edge)) drop-shadow(-1px 0 0 var(--edge));
+  }
+
+  .centerline::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     background: repeating-linear-gradient(
       to right,
       var(--taxilane-mark) 0 2.5rem,
       transparent 2.5rem 4rem
     );
     opacity: 0.85;
+  }
+
+  .runway {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: calc(100% - var(--plane-length));
+    height: var(--plane-span);
+    margin-top: calc(var(--plane-span) / -2);
+    pointer-events: none;
+    transform: translateX(18%);
+  }
+
+  .westbound .runway {
+    transform: translateX(82%);
+  }
+
+  .plane {
+    display: block;
+    width: var(--plane-length);
+    height: var(--plane-span);
+  }
+
+  .body {
+    fill: var(--taxilane-mark);
+  }
+
+  .trim {
+    fill: var(--sl-color-accent-high);
+  }
+
+  .detail {
+    fill: var(--sl-color-black);
+  }
+
+  .seam {
+    fill: none;
+    stroke: var(--sl-color-black);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+    opacity: 0.35;
+  }
+
+  .westbound .plane {
+    transform: scaleX(-1);
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .runway {
+        animation-name: centerline-eastbound;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --centerline;
+      }
+
+      .westbound .runway {
+        animation-name: centerline-westbound;
+      }
+
+      .near-page-end .runway {
+        animation-range: cover 0% cover 32rem;
+      }
+    }
+  }
+
+  @keyframes centerline-eastbound {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes centerline-westbound {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
   }
 </style>

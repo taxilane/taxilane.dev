@@ -68,7 +68,8 @@ const { copy } = Astro.props;
 
   .primary {
     background: var(--sl-color-accent);
-    color: var(--sl-color-black);
+    color: var(--taxilane-on-mark);
+    box-shadow: 0 0 0 1px var(--taxilane-mark-edge);
   }
 
   .primary:hover {
@@ -78,6 +79,9 @@ const { copy } = Astro.props;
 
   .secondary {
     color: var(--sl-color-white);
+    box-shadow:
+      0 0 0 1px var(--taxilane-mark-edge),
+      inset 0 0 0 1px var(--taxilane-mark-edge);
   }
 
   .secondary:hover {
