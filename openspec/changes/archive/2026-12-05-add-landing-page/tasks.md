@@ -19,10 +19,14 @@
 ## 4. Copy approval and validation
 
 - [x] 4.1 Draft the final English and Spanish copy, build the site and open `/` and `/es/` for Ciro to read; record his explicit OK on that exact text before committing anything with it (OK given on 2026-12-05 for the text in `src/i18n/landing.ts` as built that day)
-- [ ] 4.2 Validate end to end: `npm run build` with no warnings, the landing checked in a browser in both languages, light and dark mode, at desktop and mobile widths, and every link on it resolving
+- [x] 4.2 Validate end to end: `npm run build` with no warnings, the landing checked in a browser in both languages, light and dark mode, at desktop and mobile widths, and every link on it resolving
 - [x] 4.3 Update `README.md` with where the landing copy, install commands and videos live; verify the paths it names exist
 
 ## Workflow follow-up
 
 - Run `code-review high` on the change and fix what holds up.
 - Archive the change with `openspec archive add-landing-page` before opening the pull request.
+
+## Follow-up
+
+- Replace the provisional mark (`public/favicon.svg`, `src/assets/taxilane-mark-*.svg`, `TaxilaneMark.astro`, `public/og-image.png`) once the product exports its logo (`docs/assets/logo.svg`).
