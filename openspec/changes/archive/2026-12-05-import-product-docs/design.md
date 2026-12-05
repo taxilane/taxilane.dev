@@ -48,14 +48,14 @@ The importer converts each file through a pipeline of pure string functions, eac
 - **Title**: first `# ` line outside code fences becomes front matter `title`; the line is removed.
 - **Admonitions**: `!!! <type> ["title"]` + 4-space-indented block becomes Starlight's `:::<kind>[title]` directive with the block dedented. Mapping: `note`, `info`, `abstract`, `example`, `question` → `note`; `tip`, `success` → `tip`; `warning` → `caution`; `danger`, `failure`, `bug` → `danger`. Collapsible `???` becomes the same directive (no collapsing in v1).
 - **Links**: relative `.md` targets are resolved against the source file's folder, `index.md` maps to the folder URL, and the locale prefix of the page being written is added; the fragment is kept. Targets that resolve outside `docs/` become `https://github.com/<repo>/blob/<ref>/<path>`. Absolute and external URLs are untouched.
-- **Images**: `docs/assets/**` is copied once to `src/assets/docs/`; image paths are rewritten to a relative path from the generated page to that folder, so Astro optimizes and fingerprints them for both locales.
+- **Images**: every non-Markdown file of `docs/` is copied once to `src/assets/docs/`, keeping its path; image paths are rewritten to a relative path from the generated page to that copy (plain links to such files and images outside `docs/` point to GitHub), so Astro optimizes and fingerprints them for both locales.
 - **Front matter extras**: `editUrl` pointing to `https://github.com/<repo>/edit/<ref>/docs/<source file>` (the Spanish source for Spanish pages).
 
 Pages are written as `.md`, not `.mdx`, so prose like `<repo-url>` is not parsed as JSX.
 
-### Heading anchors: a rehype plugin with MkDocs' slugify
+### Heading anchors: a hast plugin with MkDocs' slugify
 
-Astro's default ids (github-slugger) keep accents (`dispositivos-físicos`) where MkDocs' `toc` strips them (`dispositivos-fisicos`), and every cross-page fragment in the product docs is written for MkDocs. A small rehype plugin in `astro.config.mjs` reimplements Python-Markdown's `slugify` (NFKD normalize, drop non-ASCII, drop characters other than word characters, spaces and hyphens, trim, lowercase, collapse spaces and hyphens into `-`), de-duplicates ids with `_1`, `_2` like MkDocs, and honours a trailing `{#id}` on the heading text (removing it). Astro's heading collector keeps existing ids, so Starlight's table of contents uses the same anchors.
+Astro's default ids (github-slugger) keep accents (`dispositivos-físicos`) where MkDocs' `toc` strips them (`dispositivos-fisicos`), and every cross-page fragment in the product docs is written for MkDocs. Astro 7 renders Markdown with Sätteri, whose plugins are mdast and hast visitors rather than remark and rehype plugins (those would need the `unified` processor installed separately), so the plugins of this change are Sätteri plugins registered with `satteri({ mdastPlugins, hastPlugins })` in `astro.config.mjs`, ahead of the ones Starlight and Expressive Code add. A small hast plugin (`src/markdown/heading-ids.mjs`) reimplements Python-Markdown's `slugify` (NFKD normalize, drop non-ASCII, drop characters other than word characters, spaces and hyphens, trim, lowercase, collapse spaces and hyphens into `-`), de-duplicates ids with `_1`, `_2` like MkDocs, and honours a trailing `{#id}` on the heading text (removing it). Astro's heading collector keeps existing ids, so Starlight's table of contents uses the same anchors.
 
 ### Changelog ported from the product's hook
 
@@ -69,11 +69,11 @@ Alternative considered: running the product's Python hook (or MkDocs itself) in 
 
 ### Mermaid rendered client-side
 
-Six pages have Mermaid diagrams (including `gitGraph`). Rendering at build time (`rehype-mermaid`) needs a headless browser in CI; client-side rendering needs only a script. The importer leaves the fences as they are, a remark plugin turns `mermaid` code blocks into `<pre class="mermaid">` before Expressive Code sees them, and a small script on documentation pages loads Mermaid and re-renders with its `dark` or `default` theme when Starlight's theme changes (`data-theme` on `<html>`).
+Six pages have Mermaid diagrams (including `gitGraph`). Rendering at build time (`rehype-mermaid`) needs a headless browser in CI; client-side rendering needs only a script. The importer leaves the fences as they are, an mdast plugin (`src/markdown/mermaid.mjs`) turns `mermaid` code blocks into `<pre class="mermaid">` before Expressive Code sees them, and a script in an override of Starlight's `MarkdownContent` component loads Mermaid only on pages that have a diagram and re-renders with its `dark` or `default` theme when Starlight's theme changes (`data-theme` on `<html>`). Mermaid splits itself into lazily loaded chunks, some over Vite's 500 kB warning threshold; since they only load on diagram pages, the threshold is raised to 1600 kB to keep the build free of warnings.
 
 ### Link validation with `starlight-links-validator`
 
-The plugin checks internal links and fragments at build time and fails the build, which satisfies "no link is broken" from the validation rules automatically.
+The plugin checks internal links and fragments at build time and fails the build, which satisfies "no link is broken" from the validation rules automatically. It only knows Starlight's pages, so `/` and `/es/` (the landing's own pages, linked from the not-found pages) are excluded from the check.
 
 ## Risks / Trade-offs
 
