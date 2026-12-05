@@ -1,0 +1,6 @@
+schema: spec-driven
+
+context: |
+  Write all OpenSpec artifacts entirely in English, regardless of the conversation's language.
+  This is a public repository: artifacts never name the deploy server's host, IP, user or paths.
+  The product documentation is pulled from the product repository's docs/ at build time and is never edited here.
