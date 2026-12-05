@@ -94,13 +94,16 @@ const tabs = [
   .tab-windows:checked ~ .tab-labels label[for='install-windows'],
   .tab-linux:checked ~ .tab-labels label[for='install-linux'] {
     border-bottom-color: var(--taxilane-mark);
+    box-shadow:
+      0 1px 0 var(--taxilane-mark-edge),
+      inset 0 -1px 0 var(--taxilane-mark-edge);
     color: var(--sl-color-white);
   }
 
   .tab-macos:focus-visible ~ .tab-labels label[for='install-macos'],
   .tab-windows:focus-visible ~ .tab-labels label[for='install-windows'],
   .tab-linux:focus-visible ~ .tab-labels label[for='install-linux'] {
-    outline: 2px solid var(--sl-color-accent);
+    outline: 2px solid var(--taxilane-focus);
     outline-offset: 2px;
   }
 
@@ -116,7 +119,7 @@ const tabs = [
 
   .release-link,
   .all-options {
-    color: var(--sl-color-accent);
+    color: var(--taxilane-link);
     font-weight: 600;
   }
 

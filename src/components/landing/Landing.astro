@@ -60,9 +60,9 @@ const ogLocale = { en: 'en_US', es: 'es_ES' };
       <Centerline />
       <Problem copy={copy.problem} />
       <Features copy={copy.features} />
-      <Centerline />
+      <Centerline westbound />
       <Demo locale={locale} copy={copy.demo} />
-      <Centerline />
+      <Centerline nearPageEnd />
       <Install locale={locale} copy={copy.install} />
     </main>
     <LandingFooter locale={locale} copy={copy.footer} />
@@ -95,13 +95,16 @@ const ogLocale = { en: 'en_US', es: 'es_ES' };
   }
 
   a {
-    color: var(--sl-color-accent);
+    color: var(--taxilane-link);
+    text-decoration-color: var(--taxilane-link-underline);
+    text-decoration-thickness: var(--taxilane-link-underline-thickness);
+    text-underline-offset: 0.15em;
   }
 
   a:focus-visible,
   button:focus-visible,
   select:focus-visible {
-    outline: 2px solid var(--sl-color-accent);
+    outline: 2px solid var(--taxilane-focus);
     outline-offset: 2px;
   }
 

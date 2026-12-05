@@ -39,6 +39,9 @@ const { copy } = Astro.props;
   .collisions li {
     padding-left: 1rem;
     border-left: 3px solid var(--taxilane-mark);
+    box-shadow:
+      -1px 0 0 var(--taxilane-mark-edge),
+      inset 1px 0 0 var(--taxilane-mark-edge);
   }
 
   .outro {

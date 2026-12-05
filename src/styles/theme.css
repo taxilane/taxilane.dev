@@ -19,6 +19,12 @@
   --sl-color-accent-high: #ffe070;
 
   --taxilane-mark: #f5c518;
+  --taxilane-mark-edge: transparent;
+  --taxilane-link: var(--sl-color-accent);
+  --taxilane-link-underline: currentColor;
+  --taxilane-link-underline-thickness: auto;
+  --taxilane-focus: var(--sl-color-accent);
+  --taxilane-on-mark: #15181d;
   --taxilane-sign-bg: #0f1115;
   --taxilane-sign-fg: #f5c518;
 }
@@ -35,11 +41,49 @@
   --sl-color-gray-7: #f8f9fb;
   --sl-color-black: #ffffff;
 
-  --sl-color-accent-low: #fcf0c5;
-  --sl-color-accent: #856100;
-  --sl-color-accent-high: #664b00;
+  --sl-color-accent-low: #fdf1c4;
+  --sl-color-accent: #f5c518;
+  --sl-color-accent-high: #dcae00;
+  --sl-color-text-accent: #15181d;
 
-  --taxilane-mark: #a37800;
+  --taxilane-mark: #f5c518;
+  --taxilane-mark-edge: #15181d;
+  --taxilane-link: #15181d;
+  --taxilane-link-underline: #f5c518;
+  --taxilane-link-underline-thickness: 0.2em;
+  --taxilane-focus: #15181d;
+  --taxilane-on-mark: #15181d;
+  --sl-color-banner-text: #15181d;
+  --sl-badge-default-text: #15181d;
   --taxilane-sign-bg: #15181d;
   --taxilane-sign-fg: #f5c518;
+}
+
+:root[data-theme='light'] .sl-markdown-content a:not(:where(.not-content *)) {
+  text-decoration-color: var(--taxilane-link-underline);
+  text-decoration-thickness: var(--taxilane-link-underline-thickness);
+  text-underline-offset: 0.15em;
+}
+
+:root[data-theme='light'] .sidebar-content a[aria-current='page'] {
+  color: var(--taxilane-link);
+  background-color: var(--taxilane-mark);
+  box-shadow: inset 0 0 0 1px var(--taxilane-mark-edge);
+}
+
+:root[data-theme='light'] .right-sidebar a[aria-current='true'] {
+  text-decoration: underline var(--taxilane-link-underline) var(--taxilane-link-underline-thickness);
+  text-underline-offset: 0.15em;
+}
+
+:root[data-theme='light'] #starlight__search input:focus {
+  --pagefind-ui-border: var(--taxilane-focus);
+}
+
+:root[data-theme='light'] #starlight__search .pagefind-ui__search-clear:focus,
+:root[data-theme='light']
+  #starlight__search
+  .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within,
+:root[data-theme='light'] #starlight__search .pagefind-ui__result-nested:focus-within {
+  outline: 2px solid var(--taxilane-focus);
 }
