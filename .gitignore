@@ -7,3 +7,8 @@ dist/
 .idea/
 .vscode/
 .claude/settings.local.json
+.docs-source/
+src/content/docs/docs/
+src/content/docs/es/docs/
+src/assets/docs/
+src/generated/

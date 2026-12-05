@@ -1,0 +1,49 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+---
+
+<Default><slot /></Default>
+
+<script>
+  async function renderMermaidDiagrams(diagrams: HTMLElement[]) {
+    const { default: mermaid } = await import('mermaid');
+    const sources = new Map(diagrams.map((diagram) => [diagram, diagram.textContent ?? '']));
+    let renderedTheme: string | undefined;
+    let rendering = Promise.resolve();
+    const render = async () => {
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'default';
+      if (theme === renderedTheme) {
+        return;
+      }
+      renderedTheme = theme;
+      mermaid.initialize({ startOnLoad: false, theme });
+      for (const [diagram, source] of sources) {
+        diagram.removeAttribute('data-processed');
+        diagram.textContent = source;
+      }
+      await mermaid.run({ nodes: [...sources.keys()] });
+    };
+    const scheduleRender = () => {
+      rendering = rendering.then(render, render);
+    };
+    scheduleRender();
+    new MutationObserver(scheduleRender).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  }
+
+  const diagrams = [...document.querySelectorAll<HTMLElement>('.sl-markdown-content pre.mermaid')];
+  if (diagrams.length > 0) {
+    renderMermaidDiagrams(diagrams);
+  }
+</script>
+
+<style>
+  :global(.sl-markdown-content pre.mermaid[data-processed]) {
+    display: flex;
+    justify-content: center;
+    background: transparent;
+    border: none;
+  }
+</style>
