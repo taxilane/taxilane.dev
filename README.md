@@ -34,7 +34,7 @@ The import shallow-clones `docs/`, `mkdocs.yml` and `.github/release-notes/` fro
 
 Three environment variables choose the source:
 
-- `DOCS_REPOSITORY`: the GitHub repository, `CiroFeliu/ShogunAi` by default.
+- `DOCS_REPOSITORY`: the GitHub repository, `CiroFeliu/Taxilane` by default.
 - `DOCS_REF`: the branch or tag, `main` by default (the published version).
 - `DOCS_LOCAL_PATH`: a local checkout of the product repository to read instead of cloning, to preview unpushed docs. Edit links and links outside `docs/` still use `DOCS_REPOSITORY` and `DOCS_REF`.
 

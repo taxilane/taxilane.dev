@@ -8,7 +8,7 @@ import { fetchSource, ImportError, sourceConfiguration } from './source.mjs';
 
 describe('sourceConfiguration', () => {
   it('defaults to the product repository main branch', () => {
-    assert.deepEqual(sourceConfiguration({}), { repository: 'CiroFeliu/ShogunAi', ref: 'main', localPath: undefined });
+    assert.deepEqual(sourceConfiguration({}), { repository: 'CiroFeliu/Taxilane', ref: 'main', localPath: undefined });
   });
 
   it('reads the repository, ref and local path from the environment', () => {

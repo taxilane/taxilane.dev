@@ -5,7 +5,7 @@ import { promisify } from 'node:util';
 
 const run = promisify(execFile);
 
-export const DEFAULT_REPOSITORY = 'CiroFeliu/ShogunAi';
+export const DEFAULT_REPOSITORY = 'CiroFeliu/Taxilane';
 export const DEFAULT_REF = 'main';
 const SPARSE_PATHS = ['/docs/', '/mkdocs.yml', '/.github/release-notes/'];
 
