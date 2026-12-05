@@ -5,23 +5,10 @@ import { promisify } from 'node:util';
 
 const run = promisify(execFile);
 
-export const DEFAULT_REPOSITORY = 'CiroFeliu/ShogunAi';
-export const DEFAULT_REF = 'main';
+export { DEFAULT_REF, DEFAULT_REPOSITORY, sourceConfiguration } from './configuration.mjs';
 const SPARSE_PATHS = ['/docs/', '/mkdocs.yml', '/.github/release-notes/'];
 
 export class ImportError extends Error {}
-
-export function sourceConfiguration(environment) {
-  return {
-    repository: nonEmpty(environment.DOCS_REPOSITORY) ?? DEFAULT_REPOSITORY,
-    ref: nonEmpty(environment.DOCS_REF) ?? DEFAULT_REF,
-    localPath: nonEmpty(environment.DOCS_LOCAL_PATH),
-  };
-}
-
-function nonEmpty(value) {
-  return value === undefined || value.trim() === '' ? undefined : value.trim();
-}
 
 export async function fetchSource({ repository, ref, localPath }, cloneDirectory) {
   const root = localPath === undefined ? await cloneSource(repository, ref, cloneDirectory) : path.resolve(localPath);

@@ -19,7 +19,14 @@ const releasesUrlWith = (env: NodeJS.ProcessEnv) =>
 
 test('releases URL defaults to the product repository', () => {
   const { DOCS_REPOSITORY, ...env } = process.env;
-  assert.equal(releasesUrlWith(env), 'https://github.com/CiroFeliu/ShogunAi/releases/latest');
+  assert.equal(releasesUrlWith(env), 'https://github.com/CiroFeliu/Taxilane/releases/latest');
+});
+
+test('releases URL ignores a blank DOCS_REPOSITORY', () => {
+  assert.equal(
+    releasesUrlWith({ ...process.env, DOCS_REPOSITORY: ' ' }),
+    'https://github.com/CiroFeliu/Taxilane/releases/latest',
+  );
 });
 
 test('releases URL follows DOCS_REPOSITORY', () => {

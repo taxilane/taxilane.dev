@@ -8,8 +8,8 @@ Project-specific conventions belong in this file, not in an AI agent's personal 
 
 `taxilane.dev` is the website of Taxilane, a tool to run several coding agents in parallel, each in its own Git worktree. It is a static site built with Astro and Starlight: a landing page plus the product documentation, in English (default) and Spanish, with search and dark mode.
 
-- The documentation's source of truth is `docs/` in the product repository (`CiroFeliu/ShogunAi`, being renamed to Taxilane). The site pulls it at build time and never keeps an edited copy: fixes to the documentation go to the product repository, by pull request there.
-- The product repository and the ref the site builds from are configuration, not hardcoded, because the product repository is being renamed.
+- The documentation's source of truth is `docs/` in the product repository (`CiroFeliu/Taxilane`, formerly `CiroFeliu/ShogunAi`). The site pulls it at build time and never keeps an edited copy: fixes to the documentation go to the product repository, by pull request there.
+- The product repository and the ref the site builds from are configuration, not hardcoded, so a rename of the product repository is a one-line change.
 - The site is self-hosted on Ciro's own server, not on GitHub Pages or Cloudflare Pages: a GitHub Actions workflow builds it and uploads it over rsync with a deploy-only SSH key that can only write into the site's folder. The server serves it behind a Cloudflare-proxied zone. The design rationale lives in the change that introduces the deployment; server-side operational details live in Ciro's private server docs, not in this repo.
 
 ## Public repository
