@@ -12,3 +12,4 @@ src/content/docs/docs/
 src/content/docs/es/docs/
 src/assets/docs/
 src/generated/
+public/build-info.json

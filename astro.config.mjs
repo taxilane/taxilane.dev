@@ -6,6 +6,7 @@ import starlightLinksValidator from 'starlight-links-validator';
 import { productRepositoryUrl } from './src/data/repository.ts';
 import { mkdocsHeadingIds } from './src/markdown/heading-ids.mjs';
 import { mermaidBlocks } from './src/markdown/mermaid.mjs';
+import { buildInfoIntegration } from './scripts/build-info.mjs';
 
 const sidebarFile = new URL('./src/generated/sidebar.json', import.meta.url);
 const docsSidebar = existsSync(sidebarFile) ? JSON.parse(readFileSync(sidebarFile, 'utf8')) : [];
@@ -19,6 +20,7 @@ export default defineConfig({
     build: { chunkSizeWarningLimit: 1600 },
   },
   integrations: [
+    buildInfoIntegration(),
     starlight({
       title: 'Taxilane',
       logo: {
