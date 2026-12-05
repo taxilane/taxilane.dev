@@ -49,7 +49,7 @@ The product repository's workflow (follow-up there) sends `repository_dispatch` 
 
 The tasks list what Ciro does on the server, in Cloudflare and in GitHub settings, at the level of detail of this design. The exact values (host, user, paths, Caddy config, certificate names) go only into the server's private documentation and the repository's secrets.
 
-The Caddy site block needs: serve the site folder as static files, `index.html` for folder URLs, the site's `404.html` for missing paths, `Cache-Control: public, max-age=31536000, immutable` for `/_astro/*`, a long cache for `/videos/*`, `no-cache` for HTML and `build-info.json`, and `www.taxilane.dev` redirecting to the apex.
+The Caddy site block needs: serve the site folder as static files, `index.html` for folder URLs, the site's `404.html` for missing paths (and `/es/404/index.html` for missing paths under `/es/`), `Cache-Control: public, max-age=31536000, immutable` for `/_astro/*`, a long cache for `/videos/*`, `no-cache` for HTML and `build-info.json`, and `www.taxilane.dev` redirecting to the apex.
 
 ## Risks / Trade-offs
 

@@ -6,8 +6,8 @@ The site's three slices (`import-product-docs`, `add-landing-page`, `deploy-to-s
 
 ## What Changes
 
-- Create the Astro + Starlight project: English as the root locale, Spanish under `/es/`, site title "Taxilane", a link to the product repository, built-in search and the light/dark/system theme picker.
-- Add the npm scripts every slice builds on (`dev`, `build`, `preview`, `test`), with a `prebuild`/`predev` hook point the docs import will fill.
+- Create the Astro + Starlight project with not-found pages in both languages: English as the root locale, Spanish under `/es/`, site title "Taxilane", a link to the product repository, built-in search and the light/dark/system theme picker.
+- Add the npm scripts every slice builds on (`dev`, `build`, `preview`, `test`).
 - Pin the Node version (`.nvmrc` and `engines`) and document in `README.md` how to install and run the site.
 
 ## Capabilities
@@ -23,4 +23,4 @@ None.
 ## Impact
 
 - New `package.json`, `package-lock.json`, `astro.config.mjs`, `tsconfig.json`, `src/content.config.ts`, `.nvmrc`; `README.md` gains a "Run locally" section.
-- No pages of content yet: documentation and landing arrive with their own changes.
+- The only content pages are the not-found pages (`src/content/docs/404.md`, `src/content/docs/es/404.md`), excluded from search; `src/content/i18n/es.json` is an empty override file that enables Starlight's i18n collection; `public/favicon.svg` is a placeholder icon `add-landing-page` may replace. Documentation and landing arrive with their own changes, and the not-found pages' links resolve once they do.
