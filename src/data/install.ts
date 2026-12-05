@@ -12,7 +12,7 @@ export const macOsMethods: InstallMethod[] = [
   {
     id: 'homebrew',
     label: 'Homebrew',
-    command: 'brew tap CiroFeliu/taxilane\nbrew install --cask taxilane',
+    command: 'brew tap CiroFeliu/taxilane\nbrew trust --tap CiroFeliu/taxilane\nbrew install --cask taxilane',
   },
 ];
 

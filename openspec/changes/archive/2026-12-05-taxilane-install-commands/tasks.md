@@ -2,7 +2,7 @@
 
 ## 1. Install commands and repository
 
-- [x] 1.1 Change `src/data/install.ts` to the `taxilane` cask and Scoop manifest and remove the winget method; verify with `npm test` that every method still has a command and a unique id, and that no command names `shogunai`
+- [x] 1.1 Change `src/data/install.ts` to the `taxilane` cask and Scoop manifest and remove the winget method; verify with `npm test` that every method still has a command and a unique id, and that no command names `shogunai`; the Homebrew block trusts the tap (`brew trust --tap CiroFeliu/taxilane`) before installing the cask
 - [x] 1.2 Change the default product repository to `CiroFeliu/Taxilane`, defined once in `scripts/docs-import/source.mjs` and read by `src/data/repository.ts` (an empty `DOCS_REPOSITORY` counts as unset in both), with their tests, `README.md` and `AGENTS.md`; verify with `npm test`
 
 ## 2. Copy

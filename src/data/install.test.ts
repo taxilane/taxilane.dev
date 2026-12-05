@@ -22,11 +22,13 @@ test('releases URL defaults to the product repository', () => {
   assert.equal(releasesUrlWith(env), 'https://github.com/CiroFeliu/Taxilane/releases/latest');
 });
 
-test('releases URL treats an empty DOCS_REPOSITORY as unset', () => {
-  assert.equal(
-    releasesUrlWith({ ...process.env, DOCS_REPOSITORY: ' ' }),
-    'https://github.com/CiroFeliu/Taxilane/releases/latest',
-  );
+test('releases URL treats an empty or blank DOCS_REPOSITORY as unset', () => {
+  for (const value of ['', ' ']) {
+    assert.equal(
+      releasesUrlWith({ ...process.env, DOCS_REPOSITORY: value }),
+      'https://github.com/CiroFeliu/Taxilane/releases/latest',
+    );
+  }
 });
 
 test('releases URL follows DOCS_REPOSITORY', () => {
@@ -48,4 +50,13 @@ test('windows offers no winget command until its package is published', () => {
 
 test('no install command names the former package names', () => {
   for (const method of [...macOsMethods, ...windowsMethods]) assert.doesNotMatch(method.command, /shogun/i);
+});
+
+test('homebrew trusts the tap before installing its cask', () => {
+  const lines = macOsMethods.find((method) => method.id === 'homebrew')?.command.split('\n') ?? [];
+  assert.deepEqual(lines, [
+    'brew tap CiroFeliu/taxilane',
+    'brew trust --tap CiroFeliu/taxilane',
+    'brew install --cask taxilane',
+  ]);
 });
