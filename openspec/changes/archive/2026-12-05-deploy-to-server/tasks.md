@@ -13,11 +13,11 @@
 
 ## 3. Manual setup (Ciro)
 
-- [ ] 3.1 Ciro creates a new ed25519 key pair for this site only and adds its public half to the server with a forced write-only `rrsync` command limited to the site folder and `restrict`; verified when an SSH login with the key is refused and a test `rsync` of a dummy file lands only in the site folder
-- [ ] 3.2 Ciro adds the Caddy site block for `taxilane.dev` (static files, `404.html`, cache headers for `/_astro/*`, `/videos/*`, HTML and `build-info.json`, `www` redirect) with a Cloudflare origin certificate; verified when the server answers for the domain with a placeholder page
-- [ ] 3.3 Ciro creates proxied DNS records for `taxilane.dev` and `www` in Cloudflare with SSL mode Full (strict), and an API token limited to cache purge on that zone; verified when `https://taxilane.dev` serves the placeholder through Cloudflare
-- [ ] 3.4 Ciro creates the `production` environment in `taxilane/taxilane.dev` with `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `CLOUDFLARE_PURGE_TOKEN` and `CLOUDFLARE_ZONE_ID`, then deletes every local copy of the private key; verified when `gh secret list --env production` lists the seven names
-- [ ] 3.5 Ciro documents the server-side setup and the tokens' expiry dates in his private server docs; verified by Ciro
+- [x] 3.1 Ciro creates a new ed25519 key pair for this site only and adds its public half to the server with a forced write-only `rrsync` command limited to the site folder and `restrict`; verified when an SSH login with the key is refused and a test `rsync` of a dummy file lands only in the site folder
+- [x] 3.2 Ciro adds the Caddy site block for `taxilane.dev` (static files, `404.html`, cache headers for `/_astro/*`, `/videos/*`, HTML and `build-info.json`, `www` redirect) with a Cloudflare origin certificate; verified when the server answers for the domain with a placeholder page
+- [x] 3.3 Ciro creates proxied DNS records for `taxilane.dev` and `www` in Cloudflare with SSL mode Full (strict), and an API token limited to cache purge on that zone; verified when `https://taxilane.dev` serves the placeholder through Cloudflare
+- [x] 3.4 Ciro creates the `production` environment in `taxilane/taxilane.dev` with `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`, `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `CLOUDFLARE_PURGE_TOKEN` and `CLOUDFLARE_ZONE_ID`, then deletes every local copy of the private key; verified when `gh secret list --env production` lists the seven names
+- [x] 3.5 Ciro documents the server-side setup and the tokens' expiry dates in his private server docs; verified by Ciro
 
 ## 4. First publication
 
