@@ -50,7 +50,7 @@ Rules:
 - Non-trivial changes are planned with OpenSpec (`/opsx:propose` → `/opsx:apply` → `/opsx:archive`) before being implemented. OpenSpec artifacts are written in English.
 - Keep each OpenSpec change scoped to one independently shippable slice (the landing, the documentation import, the deployment) so changes stay parallelizable and reviewable on their own.
 - Use the `openspec` CLI (`openspec archive`, `openspec validate`, `openspec list`) for all OpenSpec operations: never hand-edit `openspec/specs/` or move folders under `openspec/changes/` by hand.
-- Archive a change right after its implementation is validated, in the same branch and before opening the pull request. Sync with `develop` before archiving, and don't archive a change you don't own.
+- Archive a change right after its implementation is validated, in the same branch and before opening the pull request. Sync with `main` before archiving, and don't archive a change you don't own.
 
 ## Validation
 
@@ -59,4 +59,4 @@ A change is validated when the site builds without warnings, its pages have been
 ## Git
 
 - Commit messages are always in English.
-- `develop` is the default branch. Each change gets its own worktree and branch (`feature/<id>` or `fix/<id>`) and reaches `develop` by pull request.
+- `main` is the default branch, and every push to it is published to production. Each change gets its own worktree and branch (`feature/<id>` or `fix/<id>`) and reaches `main` by pull request.

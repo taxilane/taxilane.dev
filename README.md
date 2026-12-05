@@ -48,17 +48,17 @@ Every build writes `public/build-info.json` (git-ignored) with the site commit a
 
 The site is self-hosted. Two GitHub Actions workflows take care of it:
 
-- `ci.yml` runs on every pull request to `develop`: `npm ci`, `npm test` and `npm run build`, failing if the build prints any warning (`scripts/check-build-warnings.mjs` checks the build log).
+- `ci.yml` runs on every pull request to `main`: `npm ci`, `npm test` and `npm run build`, failing if the build prints any warning (`scripts/check-build-warnings.mjs` checks the build log).
 - `deploy.yml` reuses that build and then publishes `dist/` to the server with `rsync` over SSH, purges Cloudflare's cache and checks that the live site reports the commit just built and answers on `/`, `/es/`, `/docs/` and `/es/docs/`. Nothing is uploaded if the tests or the build fail.
 
 `deploy.yml` runs on:
 
-- every push to `develop`;
+- every push to `main`;
 - a manual run (`workflow_dispatch`), with an optional `docs-ref` input to build the documentation from another ref of the product repository;
 - a `repository_dispatch` event of type `product-docs-updated`, which the product repository sends when its documentation changes on `main` (`POST /repos/taxilane/taxilane.dev/dispatches` with `{"event_type": "product-docs-updated"}`, using a fine-grained token limited to this repository);
 - a daily schedule, so the documentation is never more than a day behind even if that event never arrives.
 
-Publications never overlap: they share one concurrency group and a new run waits for the one in progress instead of cancelling it. GitHub keeps only one waiting run per group, so if a third trigger arrives meanwhile, it replaces the waiting one; that is harmless for runs that build `develop`, but a manual run with a pinned `docs-ref` may need to be started again.
+Publications never overlap: they share one concurrency group and a new run waits for the one in progress instead of cancelling it. GitHub keeps only one waiting run per group, so if a third trigger arrives meanwhile, it replaces the waiting one; that is harmless for runs that build `main`, but a manual run with a pinned `docs-ref` may need to be started again.
 
 The publishing job runs in the `production` environment and reads everything about the server from its secrets:
 
@@ -68,7 +68,7 @@ The publishing job runs in the `production` environment and reads everything abo
 - `CLOUDFLARE_PURGE_TOKEN`: an API token limited to purging the cache of the `taxilane.dev` zone.
 - `CLOUDFLARE_ZONE_ID`: that zone's identifier.
 
-To roll back, revert the offending merge on `develop`: the push publishes the reverted site. A manual run on a branch or tag that points at an earlier commit (one that already has `deploy.yml`) publishes it right away, but only until the next scheduled or triggered run publishes `develop` again.
+To roll back, revert the offending merge on `main`: the push publishes the reverted site. The `production` environment only accepts deployments from `main`, so a manual run from another branch or tag fails before uploading anything.
 
 ## License
 

@@ -13,26 +13,11 @@ Every pull request SHALL run the site's tests and a full build against the confi
 - **WHEN** a pull request introduces a link to a page that does not exist
 - **THEN** the pull request check fails
 
-### Requirement: Publication triggers
-The site SHALL be built and published when `develop` receives a push, when run manually, when the product repository reports a documentation change, and once a day.
-
-#### Scenario: Merge into develop
-- **WHEN** a pull request is merged into `develop`
-- **THEN** the site is rebuilt and published from that commit
-
-#### Scenario: Product documentation changed
-- **WHEN** the product repository sends the documentation-updated event
-- **THEN** the site is rebuilt with the latest documentation and published
-
-#### Scenario: No signal from the product repository
-- **WHEN** the product documentation changed but no event arrived
-- **THEN** the daily run publishes it within a day
-
 ### Requirement: Publications do not overlap
 At most one publication SHALL run at a time, and a publication in progress SHALL not be cancelled by a newer one.
 
 #### Scenario: Two triggers close together
-- **WHEN** a push to `develop` happens while a scheduled publication is uploading
+- **WHEN** a push to `main` happens while a scheduled publication is uploading
 - **THEN** the new publication waits for the first one to finish and then runs
 
 ### Requirement: Failed builds never reach production
@@ -76,3 +61,18 @@ Every build SHALL publish a build-info file reporting the site commit and the do
 #### Scenario: Which docs are live
 - **WHEN** someone opens the build-info file on the live site
 - **THEN** it shows the documentation repository, ref and commit of the published build
+
+### Requirement: Publication triggers from main
+The site SHALL be built and published when `main` receives a push, when run manually, when the product repository reports a documentation change, and once a day.
+
+#### Scenario: Merge into main
+- **WHEN** a pull request is merged into `main`
+- **THEN** the site is rebuilt and published from that commit
+
+#### Scenario: Product documentation changed
+- **WHEN** the product repository sends the documentation-updated event
+- **THEN** the site is rebuilt with the latest documentation and published
+
+#### Scenario: No signal from the product repository
+- **WHEN** the product documentation changed but no event arrived
+- **THEN** the daily run publishes it within a day
