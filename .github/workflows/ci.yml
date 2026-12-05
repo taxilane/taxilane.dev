@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop]
+  workflow_call:
+    inputs:
+      docs-ref:
+        description: Ref of the product repository to build the documentation from
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Pin the documentation ref
+        if: inputs.docs-ref
+        env:
+          DOCS_REF_INPUT: ${{ inputs.docs-ref }}
+        run: |
+          if [[ ! "$DOCS_REF_INPUT" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+            echo "Invalid docs-ref: only letters, digits, '.', '_', '/' and '-' are allowed."
+            exit 1
+          fi
+          printf 'DOCS_REF=%s\n' "$DOCS_REF_INPUT" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: Build
+        run: npm run build 2>&1 | tee build.log
+
+      - name: Fail on build warnings
+        run: node scripts/check-build-warnings.mjs build.log
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          retention-days: 1
+          include-hidden-files: true
+          if-no-files-found: error

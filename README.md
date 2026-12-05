@@ -42,6 +42,34 @@ For example, `DOCS_REF=develop npm run build` builds the next version's docs, an
 
 Documentation fixes go to `docs/` in the product repository, never here.
 
+Every build writes `public/build-info.json` (git-ignored) with the site commit and the documentation repository, ref and commit it was built from. The live copy at `https://taxilane.dev/build-info.json` shows which build and which documentation are published.
+
+## Deployment
+
+The site is self-hosted. Two GitHub Actions workflows take care of it:
+
+- `ci.yml` runs on every pull request to `develop`: `npm ci`, `npm test` and `npm run build`, failing if the build prints any warning (`scripts/check-build-warnings.mjs` checks the build log).
+- `deploy.yml` reuses that build and then publishes `dist/` to the server with `rsync` over SSH, purges Cloudflare's cache and checks that the live site reports the commit just built and answers on `/`, `/es/`, `/docs/` and `/es/docs/`. Nothing is uploaded if the tests or the build fail.
+
+`deploy.yml` runs on:
+
+- every push to `develop`;
+- a manual run (`workflow_dispatch`), with an optional `docs-ref` input to build the documentation from another ref of the product repository;
+- a `repository_dispatch` event of type `product-docs-updated`, which the product repository sends when its documentation changes on `main` (`POST /repos/taxilane/taxilane.dev/dispatches` with `{"event_type": "product-docs-updated"}`, using a fine-grained token limited to this repository);
+- a daily schedule, so the documentation is never more than a day behind even if that event never arrives.
+
+Publications never overlap: they share one concurrency group and a new run waits for the one in progress instead of cancelling it. GitHub keeps only one waiting run per group, so if a third trigger arrives meanwhile, it replaces the waiting one; that is harmless for runs that build `develop`, but a manual run with a pinned `docs-ref` may need to be started again.
+
+The publishing job runs in the `production` environment and reads everything about the server from its secrets:
+
+- `DEPLOY_SSH_KEY`: private half of a deploy-only key that the server restricts to writing into the site's folder.
+- `DEPLOY_KNOWN_HOSTS`: the server's host keys, as printed by `ssh-keyscan -p <port> <host>` (entries take the `[host]:port` form when the port isn't 22).
+- `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`: where to connect.
+- `CLOUDFLARE_PURGE_TOKEN`: an API token limited to purging the cache of the `taxilane.dev` zone.
+- `CLOUDFLARE_ZONE_ID`: that zone's identifier.
+
+To roll back, revert the offending merge on `develop`: the push publishes the reverted site. A manual run on a branch or tag that points at an earlier commit (one that already has `deploy.yml`) publishes it right away, but only until the next scheduled or triggered run publishes `develop` again.
+
 ## License
 
 [Apache License 2.0](LICENSE).

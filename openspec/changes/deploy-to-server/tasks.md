@@ -2,14 +2,14 @@
 
 ## 1. Build information
 
-- [ ] 1.1 Make the build write `public/build-info.json` (site commit, plus the docs repository, ref and commit read from `src/generated/docs-source.json` when present) and git-ignore it, with `node --test` tests for both cases; verify its contents after `npm run build` locally
+- [x] 1.1 Make the build write `public/build-info.json` (site commit, plus the docs repository, ref and commit read from `src/generated/docs-source.json` when present) and git-ignore it, with `node --test` tests for both cases; verify its contents after `npm run build` locally
 
 ## 2. Workflows
 
 - [ ] 2.1 Add `.github/workflows/ci.yml` (pull requests to `develop`: `npm ci`, `npm test`, build failing on warnings), with `contents: read` and no persisted credentials; verify with `actionlint`, that the warning check fails on a build log containing a warning and passes on a clean one, and that it runs and passes on this change's pull request
-- [ ] 2.2 Add `.github/workflows/deploy.yml` (push to `develop`, `workflow_dispatch` with an optional `docs-ref` input, `repository_dispatch` `product-docs-updated`, daily `schedule`; `production` environment; fixed concurrency group without cancellation) that builds and tests before any upload; verify with `actionlint` and by reading that no host, user, port, key or server path appears in the file
-- [ ] 2.3 Add the upload, Cloudflare purge and live verification steps (`build-info.json` commit match with retries, 200 on `/`, `/es/`, `/docs/`, `/es/docs/`); verify with `actionlint` and a dry review of the step order (no upload step reachable after a failed build)
-- [ ] 2.4 Document deployment in `README.md` at the level of this design (triggers, secret names, what the product trigger sends, how to roll back) without any server specifics; verify against the public repository rules in `AGENTS.md`
+- [x] 2.2 Add `.github/workflows/deploy.yml` (push to `develop`, `workflow_dispatch` with an optional `docs-ref` input, `repository_dispatch` `product-docs-updated`, daily `schedule`; `production` environment; fixed concurrency group without cancellation) that builds and tests before any upload; verify with `actionlint` and by reading that no host, user, port, key or server path appears in the file
+- [x] 2.3 Add the upload, Cloudflare purge and live verification steps (`build-info.json` commit match with retries, 200 on `/`, `/es/`, `/docs/`, `/es/docs/`); verify with `actionlint` and a dry review of the step order (no upload step reachable after a failed build)
+- [x] 2.4 Document deployment in `README.md` at the level of this design (triggers, secret names, what the product trigger sends, how to roll back) without any server specifics; verify against the public repository rules in `AGENTS.md`
 
 ## 3. Manual setup (Ciro)
 
