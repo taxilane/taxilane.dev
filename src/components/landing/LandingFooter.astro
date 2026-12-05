@@ -1,0 +1,56 @@
+---
+import type { LandingCopy, Locale } from '../../i18n/landing';
+import { docsPath } from '../../i18n/paths';
+import { productRepositoryUrl } from '../../data/repository';
+import Centerline from './Centerline.astro';
+
+interface Props {
+  locale: Locale;
+  copy: LandingCopy['footer'];
+}
+
+const { locale, copy } = Astro.props;
+---
+
+<footer class="landing-footer">
+  <Centerline />
+  <div class="content">
+    <nav>
+      <a href={docsPath(locale)}>{copy.docs}</a>
+      <a href={productRepositoryUrl}>{copy.github}</a>
+    </nav>
+    <p>{copy.license}</p>
+  </div>
+</footer>
+
+<style>
+  .content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  a {
+    color: var(--sl-color-gray-2);
+  }
+
+  a:hover {
+    color: var(--sl-color-white);
+  }
+
+  p {
+    margin: 0;
+    color: var(--sl-color-gray-3);
+    font-size: 0.9rem;
+  }
+</style>

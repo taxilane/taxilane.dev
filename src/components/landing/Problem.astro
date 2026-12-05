@@ -1,0 +1,48 @@
+---
+import type { LandingCopy } from '../../i18n/landing';
+import InlineText from './InlineText.astro';
+import SectionSign from './SectionSign.astro';
+
+interface Props {
+  copy: LandingCopy['problem'];
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="section" id="problem">
+  <SectionSign text={copy.sign} />
+  <h2>{copy.title}</h2>
+  <p>{copy.intro}</p>
+  <ul class="collisions">
+    {
+      copy.collisions.map((collision) => (
+        <li>
+          <InlineText text={collision} />
+        </li>
+      ))
+    }
+  </ul>
+  <p class="outro">{copy.outro}</p>
+</section>
+
+<style>
+  .collisions {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 48rem;
+    margin: 1.25rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .collisions li {
+    padding-left: 1rem;
+    border-left: 3px solid var(--taxilane-mark);
+  }
+
+  .outro {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+</style>

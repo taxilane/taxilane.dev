@@ -1,0 +1,67 @@
+---
+import type { LandingCopy } from '../../i18n/landing';
+import InlineText from './InlineText.astro';
+import SectionSign from './SectionSign.astro';
+
+interface Props {
+  copy: LandingCopy['features'];
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="section" id="features">
+  <SectionSign text={copy.sign} />
+  <h2>{copy.title}</h2>
+  <div class="grid">
+    {
+      copy.items.map((item) => (
+        <article class="feature">
+          <span class="stand" aria-hidden="true">{item.sign}</span>
+          <h3>{item.title}</h3>
+          <p>
+            <InlineText text={item.body} />
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .feature {
+    padding: 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.4rem;
+    background: var(--sl-color-gray-6);
+  }
+
+  .stand {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border-radius: 0.2rem;
+    background: var(--taxilane-sign-fg);
+    color: var(--taxilane-sign-bg);
+    font-family: var(--sl-font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin: 0.75rem 0 0.5rem;
+    color: var(--sl-color-white);
+    font-size: 1.125rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+</style>

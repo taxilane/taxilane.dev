@@ -23,7 +23,7 @@ Two demo videos exist, each in an English and a Spanish version (1280×720 H.264
 
 ### Custom Astro pages, not Starlight's splash template
 
-`src/pages/index.astro` and `src/pages/es/index.astro` render one `Landing.astro` component with a locale prop; all copy lives in `src/i18n/landing.ts` as one object per language with the same keys (a type check fails if a key is missing in one language). Starlight's `splash` template was considered, but its hero and card grid can't hold the video section and the install tabs without overriding most of it.
+`src/pages/index.astro` and `src/pages/es/index.astro` render one `Landing.astro` component with a locale prop; all copy lives in `src/i18n/landing.ts` as one object per language with the same keys (a type check fails if a key is missing in one language: `npm run check` runs `astro check`, added as a development dependency). Starlight's `splash` template was considered, but its hero and card grid can't hold the video section and the install tabs without overriding most of it.
 
 The landing has its own small header (logo, Docs, GitHub, language switcher, theme picker). The theme picker is a tiny script that reads and writes the same `starlight-theme` key and sets `data-theme` before first paint, so the choice carries both ways between landing and docs.
 
@@ -31,9 +31,11 @@ The landing has its own small header (logo, Docs, GitHub, language switcher, the
 
 One CSS file (`src/styles/theme.css`, registered in Starlight's `customCss` and imported by the landing) sets Starlight's accent and gray scales for both `[data-theme='dark']` and `[data-theme='light']`: asphalt grays, signage yellow as accent in dark mode, and a darker amber in light mode that keeps text contrast at WCAG AA. Landing-only decoration (dashed taxiway centerline dividers, the yellow-on-black location-sign style for section labels, monospace for commands) uses those same custom properties, never hardcoded colors. Fonts: the system UI stack for text and the system monospace stack for commands, so no web font is downloaded.
 
+The colors follow Taxilane's planned visual identity in the product repository: brand yellow `#F5C518` on asphalt `#1B1E24`, and the desktop app's own gray scale mapped onto Starlight's grays. Text accents in light mode use `#856100` (5.7:1 on white), darker than the brand amber `#A37800`, which is only used for the mark. Its exported logo doesn't exist yet, so `public/favicon.svg`, the docs logo (`src/assets/taxilane-mark-light.svg` and `-dark.svg`, one per theme), the inline header mark and the social image draw a provisional version of its described mark (a taxiway trunk with two branches ending in stands) by hand; they are replaced by the exported logo once the product publishes it. The favicon and the social image are self-contained tiles (yellow mark on asphalt) shown outside the page's theme, so they keep fixed colors.
+
 ### Videos served as static files, per language
 
-The four files are copied to `public/videos/` as `backend-demo.en.mp4`, `backend-demo.es.mp4`, `mobile-demo.en.mp4`, `mobile-demo.es.mp4`, unchanged. A poster image per video is extracted once with `ffmpeg` (a frame showing the control tower) and committed as WebP. The `<video>` element uses `controls`, `preload="none"`, `playsinline` and the poster, with a caption under each video describing what it shows, in the page's language.
+The four files are copied to `public/videos/` as `backend-demo.en.mp4`, `backend-demo.es.mp4`, `mobile-demo.en.mp4`, `mobile-demo.es.mp4`, unchanged. A poster image per video is extracted once with `ffmpeg` and converted to WebP with `sharp` (the local `ffmpeg` has no WebP encoder): the backend demo's poster shows the control tower, and the mobile demo's, which never shows it, the six screenshots none of the agents overwrote. The `<video>` element uses `controls`, `preload="none"`, `playsinline` and the poster, with a caption under each video describing what it shows, in the page's language.
 
 Alternatives considered: embedding from a video platform (adds third-party tracking and requests), linking to the blog posts (the visitor leaves the site before seeing the product), and Git LFS (unnecessary for 19 MB that rarely change).
 

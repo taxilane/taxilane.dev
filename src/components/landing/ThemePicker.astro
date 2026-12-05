@@ -1,0 +1,77 @@
+---
+import type { LandingCopy } from '../../i18n/landing';
+
+interface Props {
+  copy: LandingCopy['header'];
+}
+
+const { copy } = Astro.props;
+---
+
+<label class="theme-picker">
+  <span class="visually-hidden">{copy.themeLabel}</span>
+  <select data-theme-picker>
+    <option value="dark">{copy.themeDark}</option>
+    <option value="light">{copy.themeLight}</option>
+    <option value="auto" selected>{copy.themeAuto}</option>
+  </select>
+</label>
+
+<script>
+  const storageKey = 'starlight-theme';
+  type Theme = 'auto' | 'dark' | 'light';
+
+  const parseTheme = (value: unknown): Theme =>
+    value === 'dark' || value === 'light' ? value : 'auto';
+
+  const systemTheme = () =>
+    matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+
+  function storedTheme(): Theme {
+    try {
+      return parseTheme(localStorage.getItem(storageKey));
+    } catch {
+      return 'auto';
+    }
+  }
+
+  function storeTheme(theme: Theme) {
+    try {
+      localStorage.setItem(storageKey, theme === 'auto' ? '' : theme);
+    } catch {}
+  }
+
+  function applyTheme(theme: Theme) {
+    document.documentElement.dataset.theme = theme === 'auto' ? systemTheme() : theme;
+    document.querySelectorAll<HTMLSelectElement>('[data-theme-picker]').forEach((select) => {
+      select.value = theme;
+    });
+  }
+
+  applyTheme(storedTheme());
+
+  document.querySelectorAll<HTMLSelectElement>('[data-theme-picker]').forEach((select) => {
+    select.addEventListener('change', () => {
+      const theme = parseTheme(select.value);
+      storeTheme(theme);
+      applyTheme(theme);
+    });
+  });
+
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    if (storedTheme() === 'auto') applyTheme('auto');
+  });
+</script>
+
+<style>
+  .theme-picker select {
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.25rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-gray-2);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+</style>
