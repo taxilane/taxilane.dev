@@ -1,0 +1,82 @@
+---
+import type { InstallMethod } from '../../data/install';
+
+interface Props {
+  method: InstallMethod;
+  copyLabel: string;
+  copiedLabel: string;
+}
+
+const { method, copyLabel, copiedLabel } = Astro.props;
+---
+
+<div class="command">
+  <div class="command-head">
+    <span class="command-label">{method.label}</span>
+    <button
+      class="copy"
+      type="button"
+      hidden
+      data-copy={method.command}
+      data-copy-label={copyLabel}
+      data-copied-label={copiedLabel}
+      aria-live="polite"
+    >
+      <span data-copy-status>{copyLabel}</span>
+      <span class="visually-hidden">{method.label}</span>
+    </button>
+  </div>
+  <pre><code>{method.command}</code></pre>
+</div>
+
+<style>
+  .command {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.4rem;
+    background: var(--sl-color-gray-6);
+    overflow: hidden;
+  }
+
+  .command + .command {
+    margin-top: 1rem;
+  }
+
+  .command-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+
+  .command-label {
+    color: var(--sl-color-gray-3);
+    font-size: 0.85rem;
+  }
+
+  .copy {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.25rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-gray-2);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .copy:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+
+  pre {
+    margin: 0;
+    padding: 0.9rem 0.75rem;
+    overflow-x: auto;
+    color: var(--sl-color-white);
+    font-family: var(--sl-font-mono);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+</style>

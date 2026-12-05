@@ -1,0 +1,70 @@
+---
+import type { LandingCopy, Locale } from '../../i18n/landing';
+import SectionSign from './SectionSign.astro';
+
+interface Props {
+  locale: Locale;
+  copy: LandingCopy['demo'];
+}
+
+const { locale, copy } = Astro.props;
+---
+
+<section class="section" id="demo">
+  <SectionSign text={copy.sign} />
+  <h2>{copy.title}</h2>
+  <p>{copy.intro}</p>
+  <div class="videos">
+    {
+      copy.items.map((item) => (
+        <figure>
+          <h3>{item.title}</h3>
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="1280"
+            height="720"
+            poster={`/videos/${item.id}.${locale}.webp`}
+          >
+            <source src={`/videos/${item.id}.${locale}.mp4`} type="video/mp4" />
+          </video>
+          <figcaption>{item.caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .videos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  h3 {
+    margin: 0 0 0.75rem;
+    color: var(--sl-color-white);
+    font-size: 1.125rem;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.4rem;
+    background: var(--sl-color-gray-6);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+  }
+</style>

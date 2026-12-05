@@ -1,0 +1,152 @@
+---
+import '../../styles/theme.css';
+import { landing, type Locale } from '../../i18n/landing';
+import { landingPath, otherLocale } from '../../i18n/paths';
+import Centerline from './Centerline.astro';
+import Demo from './Demo.astro';
+import Features from './Features.astro';
+import Hero from './Hero.astro';
+import Install from './Install.astro';
+import LandingFooter from './LandingFooter.astro';
+import LandingHeader from './LandingHeader.astro';
+import Problem from './Problem.astro';
+import ThemeInit from './ThemeInit.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = landing[locale];
+const other = otherLocale(locale);
+const site = Astro.site ?? new URL('https://taxilane.dev');
+const canonical = new URL(landingPath(locale), site);
+const alternate = new URL(landingPath(other), site);
+const defaultUrl = new URL(landingPath('en'), site);
+const socialImage = new URL('/og-image.png', site);
+const ogLocale = { en: 'en_US', es: 'es_ES' };
+---
+
+<!doctype html>
+<html lang={locale} dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.meta.title}</title>
+    <meta name="description" content={copy.meta.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={locale} href={canonical} />
+    <link rel="alternate" hreflang={other} href={alternate} />
+    <link rel="alternate" hreflang="x-default" href={defaultUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Taxilane" />
+    <meta property="og:title" content={copy.meta.title} />
+    <meta property="og:description" content={copy.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:locale:alternate" content={ogLocale[other]} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <ThemeInit />
+  </head>
+  <body>
+    <LandingHeader locale={locale} copy={copy.header} />
+    <main>
+      <Hero copy={copy.hero} />
+      <Centerline />
+      <Problem copy={copy.problem} />
+      <Features copy={copy.features} />
+      <Centerline />
+      <Demo locale={locale} copy={copy.demo} />
+      <Centerline />
+      <Install locale={locale} copy={copy.install} />
+    </main>
+    <LandingFooter locale={locale} copy={copy.footer} />
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--sl-color-black);
+    color-scheme: dark;
+  }
+
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background: var(--sl-color-black);
+    color: var(--sl-color-gray-2);
+    font-family: var(--sl-font);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  a {
+    color: var(--sl-color-accent);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+
+  main code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.2rem;
+    background: var(--sl-color-gray-5);
+    color: var(--sl-color-white);
+    font-family: var(--sl-font-mono);
+    font-size: 0.9em;
+  }
+
+  main pre code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
+
+  .section {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+  }
+
+  .section h2 {
+    max-width: 44rem;
+    margin: 0 0 1rem;
+    color: var(--sl-color-white);
+    font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .section > p {
+    max-width: 48rem;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

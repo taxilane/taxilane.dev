@@ -3,10 +3,10 @@ import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
+import { productRepositoryUrl } from './src/data/repository.ts';
 import { mkdocsHeadingIds } from './src/markdown/heading-ids.mjs';
 import { mermaidBlocks } from './src/markdown/mermaid.mjs';
 
-const productRepository = process.env.DOCS_REPOSITORY ?? 'CiroFeliu/ShogunAi';
 const sidebarFile = new URL('./src/generated/sidebar.json', import.meta.url);
 const docsSidebar = existsSync(sidebarFile) ? JSON.parse(readFileSync(sidebarFile, 'utf8')) : [];
 
@@ -21,6 +21,11 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Taxilane',
+      logo: {
+        light: './src/assets/taxilane-mark-light.svg',
+        dark: './src/assets/taxilane-mark-dark.svg',
+      },
+      customCss: ['./src/styles/theme.css'],
       disable404Route: true,
       defaultLocale: 'root',
       locales: {
@@ -28,7 +33,7 @@ export default defineConfig({
         es: { label: 'Español', lang: 'es' },
       },
       social: [
-        { icon: 'github', label: 'GitHub', href: `https://github.com/${productRepository}` },
+        { icon: 'github', label: 'GitHub', href: productRepositoryUrl },
       ],
       sidebar: docsSidebar,
       components: {

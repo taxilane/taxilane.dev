@@ -1,0 +1,27 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<p class="section-sign">{text}</p>
+
+<style>
+  .section-sign {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: 0.3rem 0.6rem;
+    border: 2px solid var(--taxilane-sign-fg);
+    border-radius: 0.2rem;
+    background: var(--taxilane-sign-bg);
+    color: var(--taxilane-sign-fg);
+    font-family: var(--sl-font);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+</style>

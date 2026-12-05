@@ -1,0 +1,33 @@
+---
+interface Props {
+  size?: number;
+}
+
+const { size = 28 } = Astro.props;
+---
+
+<svg
+  class="taxilane-mark"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="10 8 70 84"
+  width={size}
+  height={size}
+  aria-hidden="true"
+>
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">
+    <path d="M34 14V86"></path>
+    <path d="M34 82Q34 58 68 56"></path>
+    <path d="M34 54Q34 28 68 26"></path>
+  </g>
+  <g fill="currentColor">
+    <circle cx="70" cy="56" r="8"></circle>
+    <circle cx="70" cy="26" r="8"></circle>
+  </g>
+</svg>
+
+<style>
+  .taxilane-mark {
+    color: var(--taxilane-mark);
+    flex: none;
+  }
+</style>
