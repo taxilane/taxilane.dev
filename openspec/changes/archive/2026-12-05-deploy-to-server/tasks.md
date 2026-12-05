@@ -21,7 +21,7 @@
 
 ## 4. First publication
 
-- [ ] 4.1 Run the deploy workflow manually from this branch's merge commit on `develop` and verify the run passes, `https://taxilane.dev/build-info.json` reports that commit, and the landing and docs work in a browser in both languages and both themes
+- [x] 4.1 Run the deploy workflow manually from this branch's merge commit on `develop` and verify the run passes, `https://taxilane.dev/build-info.json` reports that commit, and the landing and docs work in a browser in both languages and both themes
 
 ## Workflow follow-up
 
