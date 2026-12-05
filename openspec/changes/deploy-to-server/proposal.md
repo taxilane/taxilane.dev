@@ -2,7 +2,7 @@
 
 ## Why
 
-The site builds (`import-product-docs`, `add-landing-page`) but is not served anywhere. It has to go live at `taxilane.dev` on Ciro's own server and stay in step with the product documentation without anyone remembering to redeploy it.
+The site builds (`bootstrap-site`, then `import-product-docs` and `add-landing-page`) but is not served anywhere. It has to go live at `taxilane.dev` on Ciro's own server and stay in step with the product documentation without anyone remembering to redeploy it.
 
 ## What Changes
 
@@ -27,4 +27,4 @@ None.
 - New workflows under `.github/workflows/` (`ci.yml`, `deploy.yml`) and a `production` environment with secrets in the repository settings.
 - A new deploy-only SSH key and a Cloudflare API token scoped to purging the `taxilane.dev` zone, both created by Ciro and stored only as GitHub Actions secrets.
 - A follow-up workflow in the product repository to notify the site when `docs/` changes on its published branch, which needs a token able to dispatch events to `taxilane/taxilane.dev`.
-- Depends on `import-product-docs` and `add-landing-page`.
+- Builds on `bootstrap-site` and can be developed in parallel with the other two; it reads the documentation source from `src/generated/docs-source.json`, written by `import-product-docs`, and its first publication happens once all three are merged.

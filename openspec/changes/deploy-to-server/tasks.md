@@ -2,7 +2,7 @@
 
 ## 1. Build information
 
-- [ ] 1.1 Make the build write `public/build-info.json` (site commit, docs repository, ref and resolved commit) and git-ignore it; verify its contents after `npm run build` locally
+- [ ] 1.1 Make the build write `public/build-info.json` (site commit, plus the docs repository, ref and commit read from `src/generated/docs-source.json` when present) and git-ignore it, with `node --test` tests for both cases; verify its contents after `npm run build` locally
 
 ## 2. Workflows
 

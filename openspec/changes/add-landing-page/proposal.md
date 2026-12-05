@@ -2,7 +2,7 @@
 
 ## Why
 
-With the documentation imported (`import-product-docs`), `taxilane.dev` still has nothing at its root to tell a visitor what Taxilane is, show it working and get it installed. The first version of the site needs that landing page, in English and Spanish, before the domain is announced.
+Even with the documentation imported (`import-product-docs`), `taxilane.dev` still has nothing at its root to tell a visitor what Taxilane is, show it working and get it installed. The first version of the site needs that landing page, in English and Spanish, before the domain is announced.
 
 ## What Changes
 
@@ -26,4 +26,4 @@ None. (`docs-site` keeps its behavior; it only picks up the shared colors throug
 - New pages and components under `src/pages/` and `src/components/landing/`, a custom CSS theme layered on Starlight's tokens, favicon and social image under `public/`.
 - Four demo videos (about 19 MB in total) and their poster images are added to the repository under `public/videos/`.
 - Landing copy is new public text: it needs Ciro's explicit OK on the built pages, in both languages, before it is committed.
-- Depends on `import-product-docs` (project scaffold and `/docs/` routes).
+- Builds on `bootstrap-site` and can be developed in parallel with `import-product-docs`; its links into `/docs/` resolve once that change is merged, so the final link check runs after rebasing on it.

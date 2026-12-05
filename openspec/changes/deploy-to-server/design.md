@@ -39,7 +39,7 @@ Secrets `CLOUDFLARE_PURGE_TOKEN` (a token limited to cache purge on the `taxilan
 
 ### `build-info.json` generated at build time
 
-The import step already knows the documentation repository, ref and resolved commit; the build writes them, with the site commit (`GITHUB_SHA` or `git rev-parse HEAD` locally), to `public/build-info.json` (git-ignored). It doubles as the verification target and as a quick way to see which documentation is live.
+The import step records the documentation repository, ref and resolved commit in `src/generated/docs-source.json` (contract defined in `import-product-docs`). A small script run after the import writes them, with the site commit (`GITHUB_SHA` or `git rev-parse HEAD` locally), to `public/build-info.json` (git-ignored); until the import exists it writes the site commit alone, so this change can be built and tested in parallel. It doubles as the verification target and as a quick way to see which documentation is live.
 
 ### Daily schedule as a safety net for the product trigger
 

@@ -2,7 +2,7 @@
 
 ## Context
 
-After `import-product-docs`, the site is an Astro + Starlight project whose documentation lives under `/docs/` and `/es/docs/`, leaving `/` and `/es/` free. Starlight already provides the theme picker (persisted in `localStorage` under `starlight-theme` and applied as `data-theme` on `<html>`), the language picker and its color tokens (`--sl-color-*`).
+`bootstrap-site` sets up the Astro + Starlight project; `import-product-docs`, developed in parallel, puts the documentation under `/docs/` and `/es/docs/`, leaving `/` and `/es/` free. Starlight already provides the theme picker (persisted in `localStorage` under `starlight-theme` and applied as `data-theme` on `<html>`), the language picker and its color tokens (`--sl-color-*`).
 
 Two demo videos exist, each in an English and a Spanish version (1280×720 H.264 with AAC audio, 2½ minutes, about 4.4 and 5.5 MB), published with the author's blog posts about the product. They still show the old name, ShogunAi.
 

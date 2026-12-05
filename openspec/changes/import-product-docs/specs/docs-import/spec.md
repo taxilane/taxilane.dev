@@ -88,3 +88,32 @@ Images referenced from `docs/` SHALL be published with the site and shown on eve
 #### Scenario: Mermaid diagram in dark mode
 - **WHEN** a page with a Mermaid block is viewed in dark mode
 - **THEN** the diagram is rendered as a graphic with colors readable on the dark background
+
+### Requirement: Changelog from release notes
+The build SHALL publish a changelog page at `/docs/changelog/` and `/es/docs/changelog/` from the product's `.github/release-notes/<version>.md` and `<version>.es.md` files: an introduction linking to all GitHub releases, then one section per version, newest first, each linking to its GitHub release.
+
+#### Scenario: Releases in order
+- **WHEN** the release notes contain `0.9.5.md` and `0.10.0.md`
+- **THEN** the changelog shows 0.10.0 before 0.9.5, each with a link to `releases/tag/v<version>` in the product repository
+
+#### Scenario: Spanish notes missing for a version
+- **WHEN** a version has `<version>.md` but no `<version>.es.md`
+- **THEN** the Spanish changelog shows the English notes for that version
+
+#### Scenario: No release notes yet
+- **WHEN** the release notes folder is missing or empty
+- **THEN** the changelog page exists and says that no release has notes yet
+
+### Requirement: Release note headings nested under their version
+Headings inside each version's notes SHALL be shifted so the shallowest one sits one level below the version heading, ignoring lines inside code fences, and never deeper than level six.
+
+#### Scenario: Notes starting at level one
+- **WHEN** a release note's shallowest heading is `# Highlights`
+- **THEN** it is shown one level below its version's heading
+
+### Requirement: Imported source recorded
+The import SHALL record the documentation repository, ref and the commit it resolved to, for other build steps to read.
+
+#### Scenario: Source recorded after import
+- **WHEN** the import finishes
+- **THEN** the repository, ref and full commit hash of the imported documentation are available to the rest of the build
