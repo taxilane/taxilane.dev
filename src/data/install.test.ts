@@ -52,11 +52,7 @@ test('no install command names the former package names', () => {
   for (const method of [...macOsMethods, ...windowsMethods]) assert.doesNotMatch(method.command, /shogun/i);
 });
 
-test('homebrew trusts the tap before installing its cask', () => {
+test('homebrew installs the cask by its fully qualified name', () => {
   const lines = macOsMethods.find((method) => method.id === 'homebrew')?.command.split('\n') ?? [];
-  assert.deepEqual(lines, [
-    'brew tap CiroFeliu/taxilane',
-    'brew trust --tap CiroFeliu/taxilane',
-    'brew install --cask taxilane',
-  ]);
+  assert.deepEqual(lines, ['brew install --cask CiroFeliu/taxilane/taxilane']);
 });
