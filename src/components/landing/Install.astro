@@ -4,6 +4,7 @@ import { installationPath } from '../../i18n/paths';
 import { macOsMethods, releasesUrl, windowsMethods } from '../../data/install';
 import CommandBlock from './CommandBlock.astro';
 import CopyButtons from './CopyButtons.astro';
+import OsTabs from './OsTabs.astro';
 import SectionSign from './SectionSign.astro';
 
 interface Props {
@@ -12,40 +13,21 @@ interface Props {
 }
 
 const { locale, copy } = Astro.props;
-const tabs = [
-  { id: 'macos', label: copy.macOs },
-  { id: 'windows', label: copy.windows },
-  { id: 'linux', label: copy.linux },
-];
 ---
 
 <section class="section" id="install">
   <SectionSign text={copy.sign} />
   <h2>{copy.title}</h2>
   <p>{copy.intro}</p>
-  <div class="tabs">
-    {
-      tabs.map((tab, index) => (
-        <input
-          type="radio"
-          name="install-os"
-          id={`install-${tab.id}`}
-          class={`tab-input tab-${tab.id}`}
-          checked={index === 0}
-        />
-      ))
-    }
-    <div class="tab-labels" role="presentation">
-      {tabs.map((tab) => <label for={`install-${tab.id}`}>{tab.label}</label>)}
-    </div>
-    <div class="panel panel-macos">
+  <OsTabs group="install" labels={copy}>
+    <Fragment slot="macos">
       {
         macOsMethods.map((method) => (
           <CommandBlock method={method} copyLabel={copy.copy} copiedLabel={copy.copied} />
         ))
       }
-    </div>
-    <div class="panel panel-windows">
+    </Fragment>
+    <Fragment slot="windows">
       {
         windowsMethods.map((method) => (
           <CommandBlock method={method} copyLabel={copy.copy} copiedLabel={copy.copied} />
@@ -53,71 +35,17 @@ const tabs = [
       }
       <p class="note">{copy.windowsNote}</p>
       <a class="release-link" href={releasesUrl}>{copy.releasesLink}</a>
-    </div>
-    <div class="panel panel-linux">
+    </Fragment>
+    <Fragment slot="linux">
       <p>{copy.linuxBody}</p>
       <a class="release-link" href={releasesUrl}>{copy.releasesLink}</a>
-    </div>
-  </div>
+    </Fragment>
+  </OsTabs>
   <a class="all-options" href={installationPath(locale)}>{copy.allOptions} →</a>
   <CopyButtons />
 </section>
 
 <style>
-  .tabs {
-    max-width: 44rem;
-    margin-top: 1.5rem;
-  }
-
-  .tab-input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .tab-labels {
-    display: flex;
-    gap: 0.25rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid var(--sl-color-gray-5);
-  }
-
-  .tab-labels label {
-    padding: 0.5rem 1rem;
-    border-bottom: 3px solid transparent;
-    margin-bottom: -1px;
-    color: var(--sl-color-gray-3);
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .tab-macos:checked ~ .tab-labels label[for='install-macos'],
-  .tab-windows:checked ~ .tab-labels label[for='install-windows'],
-  .tab-linux:checked ~ .tab-labels label[for='install-linux'] {
-    border-bottom-color: var(--taxilane-mark);
-    box-shadow:
-      0 1px 0 var(--taxilane-mark-edge),
-      inset 0 -1px 0 var(--taxilane-mark-edge);
-    color: var(--sl-color-white);
-  }
-
-  .tab-macos:focus-visible ~ .tab-labels label[for='install-macos'],
-  .tab-windows:focus-visible ~ .tab-labels label[for='install-windows'],
-  .tab-linux:focus-visible ~ .tab-labels label[for='install-linux'] {
-    outline: 2px solid var(--taxilane-focus);
-    outline-offset: 2px;
-  }
-
-  .panel {
-    display: none;
-  }
-
-  .tab-macos:checked ~ .panel-macos,
-  .tab-windows:checked ~ .panel-windows,
-  .tab-linux:checked ~ .panel-linux {
-    display: block;
-  }
-
   .release-link,
   .all-options {
     color: var(--taxilane-link);
