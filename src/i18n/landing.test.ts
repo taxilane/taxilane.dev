@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { landing } from './landing.ts';
-import { docsPath, installationPath, landingPath, otherLocale } from './paths.ts';
-import { machineCommands, uninstallCommands } from '../data/uninstall.ts';
+import { repositoryCommands } from '../data/uninstall.ts';
+import { docsPath, installationPath, landingPath, otherLocale, uninstallationPath } from './paths.ts';
 
 const locales = ['en', 'es'] as const;
 
@@ -48,6 +48,8 @@ test('paths are localized', () => {
   assert.equal(docsPath('en'), '/docs/');
   assert.equal(docsPath('es'), '/es/docs/');
   assert.equal(installationPath('es'), '/es/docs/guide/installation/');
+  assert.equal(uninstallationPath('en'), '/docs/guide/installation/#uninstall');
+  assert.equal(uninstallationPath('es'), '/es/docs/guide/installation/#desinstalar');
   assert.equal(otherLocale('en'), 'es');
   assert.equal(otherLocale('es'), 'en');
 });
@@ -107,12 +109,10 @@ test('the former name appears only in the rename line and the demo intro', () =>
   }
 });
 
-test('every removal command has a label in both languages', () => {
+test('every repository removal command has a label in both languages', () => {
   for (const locale of locales) {
     const labels = landing[locale].requirements.commandLabels;
-    for (const entry of [...machineCommands, ...uninstallCommands]) {
-      assert.ok(labels[entry.id], `${locale}: ${entry.id}`);
-    }
+    for (const entry of repositoryCommands) assert.ok(labels[entry.id], `${locale}: ${entry.id}`);
   }
 });
 

@@ -1,24 +1,26 @@
 ---
-import type { LandingCopy } from '../../i18n/landing';
+import type { LandingCopy, Locale } from '../../i18n/landing';
 import type { InstallMethod } from '../../data/install';
-import { machineCommands, uninstallCommands, type RemovalCommand } from '../../data/uninstall';
+import { linuxUninstallMethods, macOsUninstallMethods, windowsUninstallMethods } from '../../data/install';
+import { repositoryCommands } from '../../data/uninstall';
+import { uninstallationPath } from '../../i18n/paths';
 import CommandBlock from './CommandBlock.astro';
+import CopyButtons from './CopyButtons.astro';
 import InlineText from './InlineText.astro';
+import OsTabs from './OsTabs.astro';
 import SectionSign from './SectionSign.astro';
 
 interface Props {
+  locale: Locale;
   copy: LandingCopy['requirements'];
-  copyLabel: string;
-  copiedLabel: string;
+  install: LandingCopy['install'];
 }
 
-const { copy, copyLabel, copiedLabel } = Astro.props;
-const labelled = (commands: RemovalCommand[]): InstallMethod[] =>
-  commands.map((entry) => ({ ...entry, label: copy.commandLabels[entry.id] }));
-const removalColumns = [
-  { ...copy.machine, commands: labelled(machineCommands) },
-  { ...copy.uninstall, commands: labelled(uninstallCommands) },
-];
+const { locale, copy, install } = Astro.props;
+const repositoryMethods: InstallMethod[] = repositoryCommands.map((entry) => ({
+  ...entry,
+  label: copy.commandLabels[entry.id],
+}));
 ---
 
 <section class="section" id="requirements">
@@ -57,22 +59,44 @@ const removalColumns = [
     <p>
       <InlineText text={copy.repository.body} />
     </p>
-  </div>
-  <div class="columns">
     {
-      removalColumns.map((group) => (
-        <div class="group">
-          <h4>{group.title}</h4>
-          <p>
-            <InlineText text={group.body} />
-          </p>
-          {group.commands.map((method) => (
-            <CommandBlock method={method} copyLabel={copyLabel} copiedLabel={copiedLabel} />
-          ))}
-        </div>
+      repositoryMethods.map((method) => (
+        <CommandBlock method={method} copyLabel={install.copy} copiedLabel={install.copied} />
       ))
     }
   </div>
+  <div class="group machine">
+    <h4>{copy.machine.title}</h4>
+    <p>
+      <InlineText text={copy.machine.body} />
+    </p>
+    <OsTabs group="uninstall" labels={install}>
+      <Fragment slot="macos">
+        {
+          macOsUninstallMethods.map((method) => (
+            <CommandBlock method={method} copyLabel={install.copy} copiedLabel={install.copied} />
+          ))
+        }
+      </Fragment>
+      <Fragment slot="windows">
+        {
+          windowsUninstallMethods.map((method) => (
+            <CommandBlock method={method} copyLabel={install.copy} copiedLabel={install.copied} />
+          ))
+        }
+        <p class="note">{copy.msiNote}</p>
+      </Fragment>
+      <Fragment slot="linux">
+        {
+          linuxUninstallMethods.map((method) => (
+            <CommandBlock method={method} copyLabel={install.copy} copiedLabel={install.copied} />
+          ))
+        }
+      </Fragment>
+    </OsTabs>
+    <a class="all-options" href={uninstallationPath(locale)}>{copy.allUninstallOptions} →</a>
+  </div>
+  <CopyButtons />
 </section>
 
 <style>
@@ -115,12 +139,26 @@ const removalColumns = [
       inset 1px 0 0 var(--taxilane-mark-edge);
   }
 
-  .repository {
+  .repository,
+  .machine {
     max-width: 48rem;
     margin-bottom: 1.5rem;
   }
 
-  .group p {
+  .note {
+    margin: 0.75rem 0;
+    color: var(--sl-color-gray-3);
+    font-size: 0.9rem;
+  }
+
+  .all-options {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--taxilane-link);
+    font-weight: 600;
+  }
+
+  .group > p {
     margin: 0 0 0.75rem;
     font-size: 0.95rem;
   }

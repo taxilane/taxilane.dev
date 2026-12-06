@@ -1,0 +1,95 @@
+---
+interface Props {
+  group: string;
+  labels: { macOs: string; windows: string; linux: string };
+}
+
+const { group, labels } = Astro.props;
+const tabs = [
+  { id: 'macos', label: labels.macOs },
+  { id: 'windows', label: labels.windows },
+  { id: 'linux', label: labels.linux },
+];
+---
+
+<div class="tabs">
+  {
+    tabs.map((tab, index) => (
+      <input
+        type="radio"
+        name={`${group}-os`}
+        id={`${group}-${tab.id}`}
+        class={`tab-input tab-${tab.id}`}
+        checked={index === 0}
+      />
+    ))
+  }
+  <div class="tab-labels" role="presentation">
+    {
+      tabs.map((tab) => (
+        <label class={`label-${tab.id}`} for={`${group}-${tab.id}`}>
+          {tab.label}
+        </label>
+      ))
+    }
+  </div>
+  <div class="panel panel-macos"><slot name="macos" /></div>
+  <div class="panel panel-windows"><slot name="windows" /></div>
+  <div class="panel panel-linux"><slot name="linux" /></div>
+</div>
+
+<style>
+  .tabs {
+    max-width: 44rem;
+    margin-top: 1.5rem;
+  }
+
+  .tab-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .tab-labels {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+
+  .tab-labels label {
+    padding: 0.5rem 1rem;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    color: var(--sl-color-gray-3);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .tab-macos:checked ~ .tab-labels .label-macos,
+  .tab-windows:checked ~ .tab-labels .label-windows,
+  .tab-linux:checked ~ .tab-labels .label-linux {
+    border-bottom-color: var(--taxilane-mark);
+    box-shadow:
+      0 1px 0 var(--taxilane-mark-edge),
+      inset 0 -1px 0 var(--taxilane-mark-edge);
+    color: var(--sl-color-white);
+  }
+
+  .tab-macos:focus-visible ~ .tab-labels .label-macos,
+  .tab-windows:focus-visible ~ .tab-labels .label-windows,
+  .tab-linux:focus-visible ~ .tab-labels .label-linux {
+    outline: 2px solid var(--taxilane-focus);
+    outline-offset: 2px;
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .tab-macos:checked ~ .panel-macos,
+  .tab-windows:checked ~ .panel-windows,
+  .tab-linux:checked ~ .panel-linux {
+    display: block;
+  }
+</style>
