@@ -120,7 +120,8 @@ export type LandingCopy = {
     removeTitle: string;
     repository: RemovalGroup;
     machine: RemovalGroup;
-    uninstall: RemovalGroup;
+    msiNote: string;
+    allUninstallOptions: string;
     commandLabels: Record<RemovalCommand['id'], string>;
   };
   maker: {
@@ -322,19 +323,12 @@ export const landing: Record<Locale, LandingCopy> = {
       },
       machine: {
         title: 'On your machine',
-        body: 'It keeps its settings and state in `~/.taxilane/`, and adds hooks and guides to your agents only if you install them. These commands take them out; in the desktop app, “Remove command-line tool” undoes only what it created.',
+        body: '`taxilane uninstall` removes everything Taxilane added to your machine besides the app: its hooks in Claude Code, its blocks in Codex’s and Gemini’s instructions, its Gradle init script, its launcher and `~/.taxilane`. Your repositories and worktrees are never touched. Quit the app first.',
       },
-      uninstall: {
-        title: 'Uninstall',
-        body: 'Uninstall the app with the package manager you used, or like any other app if you used an installer, then delete `~/.taxilane`.',
-      },
+      msiNote:
+        'Installed from the .msi? Use “Uninstall Taxilane…” in the app’s Preferences first, then remove Taxilane from Windows’ installed apps.',
+      allUninstallOptions: 'Uninstalling for every installation method',
       commandLabels: {
-        hooks: 'Claude Code hooks',
-        guides: 'Workflow guides for Codex and Gemini',
-        gradleInit: 'Gradle init script for the iOS simulator',
-        homebrew: 'Homebrew',
-        scoop: 'Scoop',
-        winget: 'winget, once its package is published',
         projectSettings: 'In a repository where you used --project',
       },
     },
@@ -537,19 +531,12 @@ export const landing: Record<Locale, LandingCopy> = {
       },
       machine: {
         title: 'En tu máquina',
-        body: 'Guarda su configuración y su estado en `~/.taxilane/`, y añade hooks y guías a tus agentes solo si los instalas. Estos comandos los quitan; en la app de escritorio, «Remove command-line tool» deshace solo lo que creó.',
+        body: '`taxilane uninstall` quita todo lo que Taxilane añadió a tu máquina además de la app: sus hooks en Claude Code, sus bloques en las instrucciones de Codex y de Gemini, su script de init de Gradle, su lanzador y `~/.taxilane`. Tus repositorios y worktrees nunca se tocan. Cierra la app antes.',
       },
-      uninstall: {
-        title: 'Desinstalar',
-        body: 'Desinstala la app con el gestor de paquetes que usaste, o como cualquier otra app si usaste un instalador, y después borra `~/.taxilane`.',
-      },
+      msiNote:
+        '¿Lo instalaste con el .msi? Primero usa «Desinstalar Taxilane…» en las Preferencias de la app y después quita Taxilane de las aplicaciones instaladas de Windows.',
+      allUninstallOptions: 'Cómo desinstalarlo según cómo lo instalaste',
       commandLabels: {
-        hooks: 'Hooks de Claude Code',
-        guides: 'Guías de trabajo para Codex y Gemini',
-        gradleInit: 'Script de init de Gradle para el simulador de iOS',
-        homebrew: 'Homebrew',
-        scoop: 'Scoop',
-        winget: 'winget, cuando su paquete esté publicado',
         projectSettings: 'En un repositorio donde usaste --project',
       },
     },

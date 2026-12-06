@@ -24,3 +24,27 @@ export const windowsMethods: InstallMethod[] = [
       'scoop bucket add taxilane https://github.com/CiroFeliu/scoop-taxilane\nscoop install taxilane',
   },
 ];
+
+export const macOsUninstallMethods: InstallMethod[] = [
+  {
+    id: 'homebrew-uninstall',
+    label: 'Homebrew',
+    command: 'brew uninstall --zap --cask taxilane',
+  },
+];
+
+export const windowsUninstallMethods: InstallMethod[] = [
+  {
+    id: 'scoop-uninstall',
+    label: 'Scoop',
+    command: 'scoop uninstall taxilane',
+  },
+];
+
+export const linuxUninstallMethods: InstallMethod[] = [
+  {
+    id: 'deb-uninstall',
+    label: '.deb',
+    command: 'taxilane uninstall && sudo apt remove taxilane',
+  },
+];
