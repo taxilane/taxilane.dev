@@ -1,0 +1,19 @@
+---
+import type { LandingCopy } from '../../i18n/landing';
+import { makerWebsiteUrl } from '../../data/maker';
+import SectionSign from './SectionSign.astro';
+
+interface Props {
+  copy: LandingCopy['maker'];
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="section" id="maker">
+  <SectionSign text={copy.sign} />
+  <h2>{copy.title}</h2>
+  <p>
+    {copy.before}<a href={makerWebsiteUrl}>{copy.name}</a>{copy.after}
+  </p>
+</section>

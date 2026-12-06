@@ -1,0 +1,92 @@
+---
+import type { LandingCopy } from '../../i18n/landing';
+import type { InstallMethod } from '../../data/install';
+import { exampleConfiguration, newWorktreeCommand, registerCommand } from '../../data/quickstart';
+import CommandBlock from './CommandBlock.astro';
+import InlineText from './InlineText.astro';
+import SectionSign from './SectionSign.astro';
+
+interface Props {
+  copy: LandingCopy['quickstart'];
+  copyLabel: string;
+  copiedLabel: string;
+}
+
+const { copy, copyLabel, copiedLabel } = Astro.props;
+const blocks: InstallMethod[] = [
+  { id: 'register', label: copy.registerLabel, command: registerCommand },
+  { id: 'configuration', label: copy.configurationLabel, command: exampleConfiguration },
+  { id: 'new-worktree', label: copy.newWorktreeLabel, command: newWorktreeCommand },
+];
+const steps = copy.steps.map((step, index) => ({ ...step, block: blocks[index] }));
+---
+
+<section class="section" id="quickstart">
+  <SectionSign text={copy.sign} />
+  <h2>{copy.title}</h2>
+  <p>{copy.intro}</p>
+  <ol class="steps">
+    {
+      steps.map((step, index) => (
+        <li class="step">
+          <span class="number" aria-hidden="true">
+            {index + 1}
+          </span>
+          <div class="body">
+            <h3>{step.title}</h3>
+            <p>
+              <InlineText text={step.body} />
+              {index === 0 && (
+                <>
+                  {' '}
+                  <a href="#install">{copy.installLink} →</a>
+                </>
+              )}
+            </p>
+            <CommandBlock method={step.block} copyLabel={copyLabel} copiedLabel={copiedLabel} />
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    gap: 2rem;
+    max-width: 48rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .number {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.2rem;
+    background: var(--taxilane-sign-fg);
+    color: var(--taxilane-sign-bg);
+    font-family: var(--sl-font-mono);
+    font-weight: 700;
+  }
+
+  h3 {
+    margin: 0.2rem 0 0.5rem;
+    color: var(--sl-color-white);
+    font-size: 1.125rem;
+  }
+
+  .body p {
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
+  }
+</style>

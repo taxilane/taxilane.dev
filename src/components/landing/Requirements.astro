@@ -1,0 +1,127 @@
+---
+import type { LandingCopy } from '../../i18n/landing';
+import type { InstallMethod } from '../../data/install';
+import { machineCommands, uninstallCommands, type RemovalCommand } from '../../data/uninstall';
+import CommandBlock from './CommandBlock.astro';
+import InlineText from './InlineText.astro';
+import SectionSign from './SectionSign.astro';
+
+interface Props {
+  copy: LandingCopy['requirements'];
+  copyLabel: string;
+  copiedLabel: string;
+}
+
+const { copy, copyLabel, copiedLabel } = Astro.props;
+const labelled = (commands: RemovalCommand[]): InstallMethod[] =>
+  commands.map((entry) => ({ ...entry, label: copy.commandLabels[entry.id] }));
+const removalColumns = [
+  { ...copy.machine, commands: labelled(machineCommands) },
+  { ...copy.uninstall, commands: labelled(uninstallCommands) },
+];
+---
+
+<section class="section" id="requirements">
+  <SectionSign text={copy.sign} />
+  <h2>{copy.title}</h2>
+  <h3>{copy.needsTitle}</h3>
+  <div class="columns">
+    <div>
+      <h4>{copy.alwaysTitle}</h4>
+      <ul class="facts">
+        {
+          copy.needs.map((need) => (
+            <li>
+              <InlineText text={need} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h4>{copy.optionalTitle}</h4>
+      <ul class="facts">
+        {
+          copy.optional.map((tool) => (
+            <li>
+              <InlineText text={tool} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <h3 class="remove-title">{copy.removeTitle}</h3>
+  <div class="group repository">
+    <h4>{copy.repository.title}</h4>
+    <p>
+      <InlineText text={copy.repository.body} />
+    </p>
+  </div>
+  <div class="columns">
+    {
+      removalColumns.map((group) => (
+        <div class="group">
+          <h4>{group.title}</h4>
+          <p>
+            <InlineText text={group.body} />
+          </p>
+          {group.commands.map((method) => (
+            <CommandBlock method={method} copyLabel={copyLabel} copiedLabel={copiedLabel} />
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: 1.5rem 2.5rem;
+  }
+
+  h3 {
+    margin: 1.5rem 0 0.75rem;
+    color: var(--sl-color-white);
+    font-size: 1.25rem;
+  }
+
+  .remove-title {
+    margin-top: 2.5rem;
+  }
+
+  h4 {
+    margin: 0 0 0.5rem;
+    color: var(--sl-color-white);
+    font-size: 1rem;
+  }
+
+  .facts {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+
+  .facts li {
+    padding-left: 1rem;
+    border-left: 3px solid var(--taxilane-mark);
+    box-shadow:
+      -1px 0 0 var(--taxilane-mark-edge),
+      inset 1px 0 0 var(--taxilane-mark-edge);
+  }
+
+  .repository {
+    max-width: 48rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .group p {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+  }
+</style>
