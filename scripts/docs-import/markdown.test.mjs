@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { parse } from 'yaml';
-import { convertAdmonitions, editUrl, extractTitle, rewriteLinks, transformPage } from './markdown.mjs';
+import { convertAdmonitions, editUrl, extractTitle, pageTitle, rewriteLinks, transformPage } from './markdown.mjs';
 import { describePage } from './pages.mjs';
 
 const source = { repository: 'example/project', ref: 'main' };
@@ -212,13 +212,14 @@ describe('transformPage', () => {
 
     assert.deepEqual(parse(frontMatter), {
       title: 'Uso con agentes',
+      description: 'Texto.',
       editUrl: 'https://github.com/example/project/edit/main/docs/agents.es.md',
     });
     assert.equal(body, '\nTexto.\n');
   });
 
   it('quotes titles that would otherwise be invalid YAML', () => {
-    const output = transformPage('# Notes: "quoted" #1\n', pageFor('index.md'));
+    const output = transformPage('# Notes: "quoted" #1\n', pageFor('guide/notes.md'));
 
     assert.equal(parse(output.split('---\n')[1]).title, 'Notes: "quoted" #1');
   });
@@ -227,6 +228,39 @@ describe('transformPage', () => {
     const output = transformPage('# Changelog\n', { ...pageFor('changelog.md'), generated: true });
 
     assert.equal(parse(output.split('---\n')[1]).editUrl, false);
+  });
+
+  it('titles the documentation home in each language instead of using its heading', () => {
+    const english = transformPage('# Taxilane\n\nIntro.\n', pageFor('index.md'));
+    const spanish = transformPage('# Taxilane\n\nIntro.\n', pageFor('index.es.md'));
+
+    assert.equal(parse(english.split('---\n')[1]).title, 'Documentation');
+    assert.equal(parse(spanish.split('---\n')[1]).title, 'Documentación');
+    assert.equal(english.split('---\n')[2], '\nIntro.\n');
+  });
+
+  it('titles the documentation home in English for a locale without its own title', () => {
+    assert.equal(pageTitle('# Taxilane\n', { ...pageFor('index.md'), locale: 'fr' }), 'Documentation');
+  });
+
+  it('gives no title from the page itself when there is no heading', () => {
+    assert.equal(pageTitle('Text.\n', pageFor('guide/cli.es.md')), undefined);
+  });
+
+  it('keeps the heading as the title of an index page below the root', () => {
+    assert.equal(parse(transformPage('# Decisions\n', pageFor('decisions/index.md')).split('---\n')[1]).title, 'Decisions');
+  });
+
+  it('describes the page from its opening prose without Markdown', () => {
+    const output = transformPage('# Guide\n\nSee the [`taxilane` command](cli.md) **first**.\n', pageFor('guide/intro.md'));
+
+    assert.equal(parse(output.split('---\n')[1]).description, 'See the taxilane command first.');
+  });
+
+  it('omits the description of a page without prose', () => {
+    const output = transformPage('# Table\n\n| a | b |\n', pageFor('guide/table.md'));
+
+    assert.equal('description' in parse(output.split('---\n')[1]), false);
   });
 
   it('falls back to the file name when there is no title', () => {
