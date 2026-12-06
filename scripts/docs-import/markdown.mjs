@@ -1,5 +1,6 @@
 import path from 'node:path/posix';
 import { stringify } from 'yaml';
+import { describeBody } from './description.mjs';
 import { fenceTracker, mapLinesOutsideFences } from './fences.mjs';
 import { englishPagePath, pageUrl } from './pages.mjs';
 
@@ -12,6 +13,8 @@ const INLINE_DESTINATION = /(!?\[(?:[^[\]]|\[[^[\]]*\](?!\())*)?\]\(\s*([^)\s<]+
 const REFERENCE_DEFINITION = /^(\s{0,3}\[(?!\^)[^\]]+\]:\s*)(\S+)(.*)$/;
 const CODE_SPAN = /(`+)[\s\S]*?\1/g;
 const URL_SCHEME = /^[a-z][a-z\d+.-]*:/i;
+const DOCS_HOME = 'index.md';
+const DOCS_HOME_TITLES = { en: 'Documentation', es: 'Documentación' };
 
 export const CALLOUT_KINDS = {
   note: 'note',
@@ -174,11 +177,20 @@ export function editUrl(page) {
   return `https://github.com/${page.repository}/edit/${page.ref}/docs/${encodeURI(page.sourcePath)}`;
 }
 
+export function pageTitle(markdown, page) {
+  if (page.englishPath === DOCS_HOME) {
+    return DOCS_HOME_TITLES[page.locale] ?? DOCS_HOME_TITLES.en;
+  }
+  return extractTitle(markdown).title;
+}
+
 export function transformPage(markdown, page) {
-  const { title, body } = extractTitle(markdown);
+  const { body } = extractTitle(markdown);
   const converted = rewriteLinks(convertAdmonitions(body), page);
+  const description = describeBody(body);
   return withFrontMatter(converted, {
-    title: title ?? path.basename(page.englishPath, '.md'),
+    title: pageTitle(markdown, page) ?? path.basename(page.englishPath, '.md'),
+    ...(description === undefined ? {} : { description }),
     editUrl: page.generated ? false : editUrl(page),
   });
 }

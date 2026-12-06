@@ -19,7 +19,7 @@ Alternatives considered:
 
 ### Cut at about 155 characters
 
-Search engines show roughly 150–160 characters. A text up to 155 characters is used whole. A longer one is cut at the last sentence end within the limit if that keeps at least 80 characters, so most descriptions are whole sentences; otherwise at the last word boundary, followed by an ellipsis, with the total still within 155 characters.
+Search engines show roughly 150–160 characters. A text up to 155 characters is used whole. A longer one is cut at the last sentence end within the limit if that keeps at least 50 characters, so most descriptions are whole sentences; otherwise at the last word boundary, followed by an ellipsis, with the total still within 155 characters.
 
 ### Pages without prose get no description
 

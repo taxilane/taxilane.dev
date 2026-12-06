@@ -2,7 +2,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CHANGELOG_SOURCES, collectReleases, renderChangelog } from './docs-import/changelog.mjs';
-import { extractTitle, transformPage } from './docs-import/markdown.mjs';
+import { pageTitle, transformPage } from './docs-import/markdown.mjs';
 import { describePage, isMarkdown } from './docs-import/pages.mjs';
 import { buildSidebar, parseMkdocsConfig } from './docs-import/sidebar.mjs';
 import { fetchSource, ImportError, sourceConfiguration } from './docs-import/source.mjs';
@@ -93,7 +93,7 @@ async function sidebarFor(root, pages) {
   const config = parseMkdocsConfig(await readFile(path.join(root, 'mkdocs.yml'), 'utf8').catch(() => ''));
   const titles = {};
   for (const page of pages) {
-    titles[page.englishPath] = { ...titles[page.englishPath], [page.locale]: extractTitle(page.markdown).title };
+    titles[page.englishPath] = { ...titles[page.englishPath], [page.locale]: pageTitle(page.markdown, page) };
   }
   const availablePages = new Set(pages.filter((page) => page.locale === 'en').map((page) => page.englishPath));
   return buildSidebar(config, { availablePages, titles });
