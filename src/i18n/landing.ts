@@ -1,3 +1,5 @@
+import type { RemovalCommand } from '../data/uninstall.ts';
+
 export type Locale = 'en' | 'es';
 
 type Feature = {
@@ -17,6 +19,16 @@ type Demo = {
   caption: string;
 };
 
+type QuickstartStep = {
+  title: string;
+  body: string;
+};
+
+type RemovalGroup = {
+  title: string;
+  body: string;
+};
+
 export type LandingCopy = {
   meta: {
     title: string;
@@ -34,10 +46,16 @@ export type LandingCopy = {
   };
   hero: {
     sign: string;
+    headline: string;
     tagline: string;
     getStarted: string;
     viewSource: string;
-    formerly: string;
+    rename: string;
+    clipWithout: string;
+    clipWith: string;
+    clipDescription: string;
+    pauseClip: string;
+    playClip: string;
   };
   problem: {
     sign: string;
@@ -51,11 +69,25 @@ export type LandingCopy = {
     title: string;
     items: Feature[];
   };
+  quickstart: {
+    sign: string;
+    title: string;
+    intro: string;
+    steps: [QuickstartStep, QuickstartStep, QuickstartStep];
+    installLink: string;
+    registerLabel: string;
+    configurationLabel: string;
+    newWorktreeLabel: string;
+  };
   savings: {
     sign: string;
     title: string;
     intro: string;
     items: Saving[];
+    measuredFigure: string;
+    measuredLabel: string;
+    measuredMethod: string;
+    limits: string[];
   };
   demo: {
     sign: string;
@@ -76,6 +108,27 @@ export type LandingCopy = {
     copied: string;
     windowsNote: string;
     allOptions: string;
+  };
+  requirements: {
+    sign: string;
+    title: string;
+    needsTitle: string;
+    alwaysTitle: string;
+    needs: string[];
+    optionalTitle: string;
+    optional: string[];
+    removeTitle: string;
+    repository: RemovalGroup;
+    machine: RemovalGroup;
+    uninstall: RemovalGroup;
+    commandLabels: Record<RemovalCommand['id'], string>;
+  };
+  maker: {
+    sign: string;
+    title: string;
+    before: string;
+    name: string;
+    after: string;
   };
   footer: {
     docs: string;
@@ -103,11 +156,19 @@ export const landing: Record<Locale, LandingCopy> = {
     },
     hero: {
       sign: 'Parallel coding agents',
+      headline: 'Run 3 coding agents in the same repository without port, Docker or emulator conflicts',
       tagline:
-        'Run several coding agents on the same project at once, each in its own worktree with its own ports, services and devices, without them stepping on each other.',
+        'Taxilane gives each agent its own worktree with its own ports, services and devices, so they work at the same time without stepping on each other. Open source, for macOS, Windows and Linux.',
       getStarted: 'Get started',
       viewSource: 'View on GitHub',
-      formerly: 'Formerly ShogunAi. Open source, for macOS, Windows and Linux.',
+      rename:
+        'ShogunAi was renamed Taxilane on December 5, 2026: same project, same author. The `shogun` command and `.shogunai.json` keep working until January 10, 2027.',
+      clipWithout: 'Without Taxilane',
+      clipWith: 'With Taxilane',
+      pauseClip: 'Pause',
+      playClip: 'Play',
+      clipDescription:
+        'Without Taxilane, an agent stops because another agent overwrote its app on the shared emulator. With Taxilane, each agent gets its own emulator and simulator, and all six screenshots come out untouched.',
     },
     problem: {
       sign: 'The problem',
@@ -150,6 +211,30 @@ export const landing: Record<Locale, LandingCopy> = {
         },
       ],
     },
+    quickstart: {
+      sign: 'Quickstart',
+      title: 'Three steps, with any agent',
+      intro:
+        'The steps are the same whether you use Claude Code, Codex, Cursor or a script of your own: Taxilane prepares the worktree and your agent works in it.',
+      steps: [
+        {
+          title: 'Install it and register your repository',
+          body: 'Install Taxilane, then run `taxilane project add` in your repository. It registers the repository with a worktrees folder next to it and writes nothing inside it.',
+        },
+        {
+          title: 'Declare what each worktree needs',
+          body: 'Commit a `.taxilane.json` with the local files to copy and the providers to use. This one, from the demo repository, copies `.env`, gives each worktree its own Docker Compose ports and bounds Maven’s memory.',
+        },
+        {
+          title: 'Create a worktree per task and open your agent in it',
+          body: '`taxilane new` creates the worktree, provisions it and prints its path. Start any agent there.',
+        },
+      ],
+      installLink: 'How to install',
+      registerLabel: 'In your repository',
+      configurationLabel: '.taxilane.json',
+      newWorktreeLabel: 'For each task',
+    },
     savings: {
       sign: 'Why it pays off',
       title: 'Tokens go to your code, not to the environment',
@@ -168,6 +253,14 @@ export const landing: Record<Locale, LandingCopy> = {
           title: 'Less setup by hand',
           body: 'Every worktree starts with the local files it needs to build, so you don’t have to ask the agent, session after session, to copy files or configure things.',
         },
+      ],
+      measuredFigure: '7 vs 15',
+      measuredLabel: 'commands spent on the environment per round of three agents, with Taxilane and without it',
+      measuredMethod:
+        'Measured on the taxilane-demo repository: three agents at a time in headless Claude Code sessions in auto mode, with only the repository’s own settings, over three rounds with Taxilane and three without it.',
+      limits: [
+        'Taxilane doesn’t reduce the tokens a task needs: it avoids the ones wasted on environment failures.',
+        'Working in parallel raises total spend: three agents at once spend more than one.',
       ],
     },
     demo: {
@@ -207,6 +300,52 @@ export const landing: Record<Locale, LandingCopy> = {
         'The winget package is on its way. Until then, use Scoop or the .msi from the latest release.',
       allOptions: 'All installation options',
     },
+    requirements: {
+      sign: 'Requirements',
+      title: 'What it needs, and how to remove it',
+      needsTitle: 'What it needs',
+      alwaysTitle: 'Always',
+      needs: [
+        'macOS (Apple Silicon or Intel), Windows, or Linux with its `.deb`. Every installer bundles its own runtime: no JDK needed.',
+        'Git 2.29 or later.',
+      ],
+      optionalTitle: 'Only for the features that use them',
+      optional: [
+        'Docker Compose 2.0 or later, with Docker’s daemon running, for a Compose project per worktree.',
+        'The Android SDK, for an emulator per worktree.',
+        'Xcode on macOS, for the iOS simulator and Xcode providers. The shared Xcode compilation cache needs Xcode 26 or later.',
+      ],
+      removeTitle: 'How to remove it',
+      repository: {
+        title: 'In your repository',
+        body: 'Taxilane writes only the files your repository declares in `.taxilane.json`, plus its hooks in `.claude/settings.json` and its guide in `AGENTS.md` if you install them with `--project`. Each worktree’s state stays inside Git’s own folder for that worktree, `.git/worktrees/<name>/`.',
+      },
+      machine: {
+        title: 'On your machine',
+        body: 'It keeps its settings and state in `~/.taxilane/`, and adds hooks and guides to your agents only if you install them. These commands take them out; in the desktop app, “Remove command-line tool” undoes only what it created.',
+      },
+      uninstall: {
+        title: 'Uninstall',
+        body: 'Uninstall the app with the package manager you used, or like any other app if you used an installer, then delete `~/.taxilane`.',
+      },
+      commandLabels: {
+        hooks: 'Claude Code hooks',
+        guides: 'Workflow guides for Codex and Gemini',
+        gradleInit: 'Gradle init script for the iOS simulator',
+        homebrew: 'Homebrew',
+        scoop: 'Scoop',
+        winget: 'winget, once its package is published',
+        projectSettings: 'In a repository where you used --project',
+      },
+    },
+    maker: {
+      sign: 'Who makes it',
+      title: 'Made by one developer',
+      before: 'Taxilane is made by ',
+      name: 'Ciro Feliu',
+      after:
+        ', a developer who ran 20 to 30 worktrees with several coding agents and couldn’t give them the resources they needed: ports, services, devices and memory. Taxilane is the tool that was missing.',
+    },
     footer: {
       docs: 'Documentation',
       github: 'Source on GitHub',
@@ -231,11 +370,20 @@ export const landing: Record<Locale, LandingCopy> = {
     },
     hero: {
       sign: 'Agentes de programación en paralelo',
+      headline:
+        'Ejecuta 3 agentes de programación en el mismo repositorio sin conflictos de puertos, Docker ni emuladores',
       tagline:
-        'Ejecuta varios agentes de programación a la vez en el mismo proyecto, cada uno en su worktree con sus puertos, sus servicios y sus dispositivos, sin que se pisen entre ellos.',
+        'Taxilane da a cada agente su propio worktree con sus puertos, sus servicios y sus dispositivos, para que trabajen a la vez sin pisarse entre ellos. Código abierto, para macOS, Windows y Linux.',
       getStarted: 'Empezar',
       viewSource: 'Ver en GitHub',
-      formerly: 'Antes ShogunAi. Código abierto, para macOS, Windows y Linux.',
+      rename:
+        'ShogunAi pasó a llamarse Taxilane el 5 de diciembre de 2026: mismo proyecto, mismo autor. El comando `shogun` y `.shogunai.json` siguen funcionando hasta el 10 de enero de 2027.',
+      clipWithout: 'Sin Taxilane',
+      clipWith: 'Con Taxilane',
+      pauseClip: 'Pausar',
+      playClip: 'Reproducir',
+      clipDescription:
+        'Sin Taxilane, un agente se detiene porque otro le ha sobrescrito la app en el emulador compartido. Con Taxilane, cada agente recibe su propio emulador y su propio simulador, y las seis capturas salen intactas.',
     },
     problem: {
       sign: 'El problema',
@@ -278,6 +426,30 @@ export const landing: Record<Locale, LandingCopy> = {
         },
       ],
     },
+    quickstart: {
+      sign: 'Inicio rápido',
+      title: 'Tres pasos, con cualquier agente',
+      intro:
+        'Los pasos son los mismos con Claude Code, Codex, Cursor o un script propio: Taxilane prepara el worktree y tu agente trabaja en él.',
+      steps: [
+        {
+          title: 'Instálalo y registra tu repositorio',
+          body: 'Instala Taxilane y ejecuta `taxilane project add` en tu repositorio. Lo registra con una carpeta de worktrees a su lado y no escribe nada dentro de él.',
+        },
+        {
+          title: 'Declara lo que necesita cada worktree',
+          body: 'Versiona un `.taxilane.json` con los archivos locales que hay que copiar y los proveedores que usar. Este, del repositorio de la demo, copia `.env`, da a cada worktree sus propios puertos de Docker Compose y acota la memoria de Maven.',
+        },
+        {
+          title: 'Crea un worktree por tarea y abre tu agente en él',
+          body: '`taxilane new` crea el worktree, lo aprovisiona e imprime su ruta. Arranca ahí cualquier agente.',
+        },
+      ],
+      installLink: 'Cómo instalarlo',
+      registerLabel: 'En tu repositorio',
+      configurationLabel: '.taxilane.json',
+      newWorktreeLabel: 'Para cada tarea',
+    },
     savings: {
       sign: 'Por qué compensa',
       title: 'Los tokens van a tu código, no al entorno',
@@ -296,6 +468,14 @@ export const landing: Record<Locale, LandingCopy> = {
           title: 'Menos preparación a mano',
           body: 'Cada worktree arranca con los archivos locales que necesita para compilar, así que no hay que pedirle al agente en cada sesión que copie archivos o configure cosas.',
         },
+      ],
+      measuredFigure: '7 frente a 15',
+      measuredLabel: 'comandos gastados en el entorno por ronda de tres agentes, con Taxilane y sin él',
+      measuredMethod:
+        'Medido en el repositorio taxilane-demo: tres agentes a la vez en sesiones de Claude Code sin interfaz, en modo auto y solo con la configuración del propio repositorio, durante tres rondas con Taxilane y tres sin él.',
+      limits: [
+        'Taxilane no reduce los tokens que necesita una tarea: evita los que se pierden en fallos del entorno.',
+        'Trabajar en paralelo sube el gasto total: tres agentes a la vez gastan más que uno.',
       ],
     },
     demo: {
@@ -334,6 +514,52 @@ export const landing: Record<Locale, LandingCopy> = {
       windowsNote:
         'El paquete de winget está en camino. Mientras tanto, usa Scoop o el .msi de la última versión.',
       allOptions: 'Todas las opciones de instalación',
+    },
+    requirements: {
+      sign: 'Requisitos',
+      title: 'Qué necesita y cómo quitarlo',
+      needsTitle: 'Qué necesita',
+      alwaysTitle: 'Siempre',
+      needs: [
+        'macOS (Apple Silicon o Intel), Windows, o Linux con su `.deb`. Cada instalador trae su propio runtime: no necesitas un JDK.',
+        'Git 2.29 o posterior.',
+      ],
+      optionalTitle: 'Solo para las funciones que los usan',
+      optional: [
+        'Docker Compose 2.0 o posterior, con el daemon de Docker en marcha, para un proyecto de Compose por worktree.',
+        'El SDK de Android, para un emulador por worktree.',
+        'Xcode en macOS, para los proveedores del simulador de iOS y de Xcode. La caché de compilación de Xcode compartida necesita Xcode 26 o posterior.',
+      ],
+      removeTitle: 'Cómo quitarlo',
+      repository: {
+        title: 'En tu repositorio',
+        body: 'Taxilane solo escribe los archivos que tu repositorio declara en `.taxilane.json`, además de sus hooks en `.claude/settings.json` y su guía en `AGENTS.md` si los instalas con `--project`. El estado de cada worktree se queda dentro de la carpeta que Git tiene para ese worktree, `.git/worktrees/<nombre>/`.',
+      },
+      machine: {
+        title: 'En tu máquina',
+        body: 'Guarda su configuración y su estado en `~/.taxilane/`, y añade hooks y guías a tus agentes solo si los instalas. Estos comandos los quitan; en la app de escritorio, «Remove command-line tool» deshace solo lo que creó.',
+      },
+      uninstall: {
+        title: 'Desinstalar',
+        body: 'Desinstala la app con el gestor de paquetes que usaste, o como cualquier otra app si usaste un instalador, y después borra `~/.taxilane`.',
+      },
+      commandLabels: {
+        hooks: 'Hooks de Claude Code',
+        guides: 'Guías de trabajo para Codex y Gemini',
+        gradleInit: 'Script de init de Gradle para el simulador de iOS',
+        homebrew: 'Homebrew',
+        scoop: 'Scoop',
+        winget: 'winget, cuando su paquete esté publicado',
+        projectSettings: 'En un repositorio donde usaste --project',
+      },
+    },
+    maker: {
+      sign: 'Quién lo hace',
+      title: 'Hecho por un desarrollador',
+      before: 'Taxilane lo hace ',
+      name: 'Ciro Feliu',
+      after:
+        ', un desarrollador que llegó a tener de 20 a 30 worktrees con varios agentes de programación y no podía darles los recursos que necesitaban: puertos, servicios, dispositivos y memoria. Taxilane es la herramienta que faltaba.',
     },
     footer: {
       docs: 'Documentación',

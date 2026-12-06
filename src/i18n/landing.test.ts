@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { landing } from './landing.ts';
 import { docsPath, installationPath, landingPath, otherLocale } from './paths.ts';
+import { machineCommands, uninstallCommands } from '../data/uninstall.ts';
+
+const locales = ['en', 'es'] as const;
 
 const shapeOf = (value: unknown): unknown => {
   if (Array.isArray(value)) return value.map(shapeOf);
@@ -55,8 +58,64 @@ test('inline code marks are balanced', () => {
   }
 });
 
-test('savings copy states no figures', () => {
+test('savings copy states no token, cost or percentage figures', () => {
   for (const text of [...textsOf(landing.en.savings), ...textsOf(landing.es.savings)]) {
-    assert.doesNotMatch(text, /%|\d[\d.,]*\s*k?\s*tokens?\b|\b(thousands|millions) of tokens|\b(miles|millones) de tokens/i, text);
+    assert.doesNotMatch(
+      text,
+      /%|\bpercent\b|\bpor ciento\b|[$€£]\s*\d|\d\s*(?:[$€£]|(?:USD|EUR|dollars?|euros?|dólares?)\b)|\d[\d.,]*\s*k?\s*tokens?\b|\b(thousands|millions) of tokens|\b(miles|millones) de tokens/i,
+      text,
+    );
   }
+});
+
+test('the cost check catches currency written before or after the number', () => {
+  const costFigure =
+    /%|\bpercent\b|\bpor ciento\b|[$€£]\s*\d|\d\s*(?:[$€£]|(?:USD|EUR|dollars?|euros?|dólares?)\b)|\d[\d.,]*\s*k?\s*tokens?\b/i;
+  for (const text of ['cuesta 5 €.', 'costs 5$ less', '500 dólares', '$5', '20 %', '3k tokens']) {
+    assert.match(text, costFigure, text);
+  }
+  assert.doesNotMatch('7 vs 15 commands', costFigure);
+});
+
+test('savings copy states the measured 7 versus 15 in both languages', () => {
+  for (const locale of locales) {
+    const { measuredFigure } = landing[locale].savings;
+    assert.match(measuredFigure, /\b7\b/);
+    assert.match(measuredFigure, /\b15\b/);
+  }
+});
+
+test('hero states the rename date and until when the old names work', () => {
+  assert.match(landing.en.hero.rename, /December 5, 2026/);
+  assert.match(landing.en.hero.rename, /January 10, 2027/);
+  assert.match(landing.es.hero.rename, /5 de diciembre de 2026/);
+  assert.match(landing.es.hero.rename, /10 de enero de 2027/);
+  for (const locale of locales) {
+    assert.match(landing[locale].hero.rename, /`shogun`/);
+    assert.match(landing[locale].hero.rename, /`\.shogunai\.json`/);
+  }
+});
+
+test('the former name appears only in the rename line and the demo intro', () => {
+  for (const locale of locales) {
+    const { hero, demo, ...rest } = landing[locale];
+    const { rename, ...heroRest } = hero;
+    const { intro, ...demoRest } = demo;
+    for (const text of [...textsOf(rest), ...textsOf(heroRest), ...textsOf(demoRest)]) {
+      assert.doesNotMatch(text, /shogun/i, text);
+    }
+  }
+});
+
+test('every removal command has a label in both languages', () => {
+  for (const locale of locales) {
+    const labels = landing[locale].requirements.commandLabels;
+    for (const entry of [...machineCommands, ...uninstallCommands]) {
+      assert.ok(labels[entry.id], `${locale}: ${entry.id}`);
+    }
+  }
+});
+
+test('the quickstart has three steps in both languages', () => {
+  for (const locale of locales) assert.equal(landing[locale].quickstart.steps.length, 3);
 });
