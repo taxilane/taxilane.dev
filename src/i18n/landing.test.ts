@@ -54,3 +54,9 @@ test('inline code marks are balanced', () => {
     assert.equal(text.split('`').length % 2, 1, text);
   }
 });
+
+test('savings copy states no figures', () => {
+  for (const text of [...textsOf(landing.en.savings), ...textsOf(landing.es.savings)]) {
+    assert.doesNotMatch(text, /%|\d[\d.,]*\s*k?\s*tokens?\b|\b(thousands|millions) of tokens|\b(miles|millones) de tokens/i, text);
+  }
+});

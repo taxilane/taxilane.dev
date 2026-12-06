@@ -1,0 +1,57 @@
+---
+import type { LandingCopy } from '../../i18n/landing';
+import InlineText from './InlineText.astro';
+import SectionSign from './SectionSign.astro';
+
+interface Props {
+  copy: LandingCopy['savings'];
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="section" id="savings">
+  <SectionSign text={copy.sign} />
+  <h2>{copy.title}</h2>
+  <p>{copy.intro}</p>
+  <div class="savings">
+    {
+      copy.items.map((item) => (
+        <article class="saving">
+          <h3>{item.title}</h3>
+          <p>
+            <InlineText text={item.body} />
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .savings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .saving {
+    padding-left: 1rem;
+    border-left: 3px solid var(--taxilane-mark);
+    box-shadow:
+      -1px 0 0 var(--taxilane-mark-edge),
+      inset 1px 0 0 var(--taxilane-mark-edge);
+  }
+
+  .saving h3 {
+    margin: 0 0 0.5rem;
+    color: var(--sl-color-white);
+    font-size: 1.125rem;
+  }
+
+  .saving p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+</style>
