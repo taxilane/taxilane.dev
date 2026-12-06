@@ -6,6 +6,11 @@ type Feature = {
   body: string;
 };
 
+type Saving = {
+  title: string;
+  body: string;
+};
+
 type Demo = {
   id: 'backend-demo' | 'mobile-demo';
   title: string;
@@ -45,6 +50,12 @@ export type LandingCopy = {
     sign: string;
     title: string;
     items: Feature[];
+  };
+  savings: {
+    sign: string;
+    title: string;
+    intro: string;
+    items: Saving[];
   };
   demo: {
     sign: string;
@@ -136,6 +147,26 @@ export const landing: Record<Locale, LandingCopy> = {
           sign: 'A4',
           title: 'Works with your agent',
           body: 'It doesn’t run agents or replace your tool. With its hooks, `claude --worktree` creates provisioned worktrees, and there are recipes for Herdr, Cursor, Codex, direnv or any script. Every command can print JSON for your scripts.',
+        },
+      ],
+    },
+    savings: {
+      sign: 'Why it pays off',
+      title: 'Tokens go to your code, not to the environment',
+      intro:
+        'An agent that trips over its environment doesn’t stop: it reads logs, tries again and spends its tokens on a failure that has nothing to do with the code. Taxilane removes those failures before they cost you.',
+      items: [
+        {
+          title: 'Less environment debugging',
+          body: 'Port 8080 already taken, a missing `.env`, its app on the emulator overwritten by another agent: none of it is in the code, yet the agent sets out to debug it. With its own ports, files and devices, those failures stop happening.',
+        },
+        {
+          title: 'Fewer false diagnoses',
+          body: 'When two Docker Compose runs share containers, one agent tests another one’s code, “fixes” something that wasn’t broken, spends tokens on it and introduces bugs. With a Compose project per worktree, the code it tests is its own.',
+        },
+        {
+          title: 'Less setup by hand',
+          body: 'Every worktree starts with the local files it needs to build, so you don’t have to ask the agent, session after session, to copy files or configure things.',
         },
       ],
     },
@@ -244,6 +275,26 @@ export const landing: Record<Locale, LandingCopy> = {
           sign: 'A4',
           title: 'Funciona con tu agente',
           body: 'No ejecuta agentes ni sustituye tu herramienta. Con sus hooks, `claude --worktree` crea worktrees aprovisionados, y hay recetas para Herdr, Cursor, Codex, direnv o cualquier script. Todos sus comandos pueden imprimir JSON para tus scripts.',
+        },
+      ],
+    },
+    savings: {
+      sign: 'Por qué compensa',
+      title: 'Los tokens van a tu código, no al entorno',
+      intro:
+        'Un agente que tropieza con su entorno no se detiene: lee logs, lo vuelve a intentar y gasta sus tokens en un fallo que no tiene nada que ver con el código. Taxilane quita esos fallos antes de que te cuesten.',
+      items: [
+        {
+          title: 'Menos depuración del entorno',
+          body: 'El puerto 8080 ocupado, un `.env` que falta, su app del emulador sobrescrita por otro agente: nada de eso está en el código, pero el agente se pone a depurarlo. Con sus propios puertos, archivos y dispositivos, esos fallos dejan de pasar.',
+        },
+        {
+          title: 'Menos falsos diagnósticos',
+          body: 'Si dos `docker compose up` comparten contenedores, un agente prueba el código de otro, «arregla» algo que no estaba roto, gasta tokens en ello y mete errores. Con un proyecto de Compose por worktree, el código que prueba es el suyo.',
+        },
+        {
+          title: 'Menos preparación a mano',
+          body: 'Cada worktree arranca con los archivos locales que necesita para compilar, así que no hay que pedirle al agente en cada sesión que copie archivos o configure cosas.',
         },
       ],
     },
