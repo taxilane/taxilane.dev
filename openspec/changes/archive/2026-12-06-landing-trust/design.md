@@ -44,6 +44,6 @@ Name linked to the website shown on his public GitHub profile. No employer and n
 ## Risks / Trade-offs
 
 - [The clip's labels drift from the cut points if the clip is re-cut] → The switch time is a single data attribute next to the clip's source, set from the same cut list used by ffmpeg.
-- [The uninstall commands aren't in the product docs] → Recorded here; worth adding an uninstall page to the product docs later, after which the landing should match it.
+- [The uninstall commands aren't in the product docs] → Recorded here; a single `taxilane uninstall` command and package-manager hooks are proposed in CiroFeliu/Taxilane#359, after which this section shrinks to one command per platform.
 - [Autoplay costs about 1 MB on every visit] → Small clip, `preload="auto"` only for the hero clip; the demos keep `preload="none"`.
 - [The measurement is from one demo repository] → The page says where and how it was measured instead of generalizing.

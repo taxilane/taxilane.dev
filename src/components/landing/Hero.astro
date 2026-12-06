@@ -1,53 +1,167 @@
 ---
-import type { LandingCopy } from '../../i18n/landing';
+import type { LandingCopy, Locale } from '../../i18n/landing';
 import { productRepositoryUrl } from '../../data/repository';
+import { beforeAfterClip } from '../../data/clip';
+import InlineText from './InlineText.astro';
 import SectionSign from './SectionSign.astro';
 import TaxilaneMark from './TaxilaneMark.astro';
 
 interface Props {
+  locale: Locale;
   copy: LandingCopy['hero'];
 }
 
-const { copy } = Astro.props;
+const { locale, copy } = Astro.props;
+const clipPath = `/videos/${beforeAfterClip.id}.${locale}`;
 ---
 
 <section class="hero">
-  <SectionSign text={copy.sign} />
-  <h1>
-    <TaxilaneMark size={56} />
-    <span>Taxilane</span>
-  </h1>
-  <p class="tagline">{copy.tagline}</p>
-  <div class="actions">
-    <a class="button primary" href="#install">{copy.getStarted}</a>
-    <a class="button secondary" href={productRepositoryUrl}>{copy.viewSource}</a>
+  <div class="text">
+    <SectionSign text={copy.sign} />
+    <p class="brand">
+      <TaxilaneMark size={36} />
+      <span>Taxilane</span>
+    </p>
+    <h1>{copy.headline}</h1>
+    <p class="tagline">{copy.tagline}</p>
+    <div class="actions">
+      <a class="button primary" href="#install">{copy.getStarted}</a>
+      <a class="button secondary" href={productRepositoryUrl}>{copy.viewSource}</a>
+    </div>
+    <p class="rename">
+      <InlineText text={copy.rename} />
+    </p>
   </div>
-  <p class="formerly">{copy.formerly}</p>
+  <figure class="clip" data-before-after data-switch-seconds={beforeAfterClip.switchSeconds}>
+    <video
+      controls
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      width="960"
+      height="540"
+      poster={`${clipPath}.webp`}
+      aria-label={copy.clipDescription}
+    >
+      <source src={`${clipPath}.mp4`} type="video/mp4" />
+    </video>
+    <button
+      class="toggle"
+      type="button"
+      hidden
+      data-clip-toggle
+      data-pause-label={copy.pauseClip}
+      data-play-label={copy.playClip}
+    >
+      {copy.playClip}
+    </button>
+    <figcaption class="labels">
+      <span class="label without" data-clip-label="without">{copy.clipWithout}</span>
+      <span class="label with" data-clip-label="with">{copy.clipWith}</span>
+    </figcaption>
+  </figure>
 </section>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function followLabels(figure: HTMLElement, video: HTMLVideoElement) {
+    const switchSeconds = Number(figure.dataset.switchSeconds);
+    let started = false;
+    const showState = () => {
+      figure.dataset.state = !started || video.currentTime >= switchSeconds ? 'with' : 'without';
+    };
+    video.addEventListener('playing', () => {
+      started = true;
+      showState();
+    });
+    video.addEventListener('timeupdate', showState);
+    video.addEventListener('seeked', showState);
+    showState();
+  }
+
+  function setUpToggle(toggle: HTMLButtonElement, video: HTMLVideoElement) {
+    const showLabel = () => {
+      toggle.textContent = (video.paused ? toggle.dataset.playLabel : toggle.dataset.pauseLabel) ?? '';
+    };
+    toggle.addEventListener('click', () => {
+      if (video.paused) video.play().catch(showLabel);
+      else video.pause();
+    });
+    video.addEventListener('play', showLabel);
+    video.addEventListener('pause', showLabel);
+    toggle.hidden = false;
+    showLabel();
+  }
+
+  function followMotionPreference(video: HTMLVideoElement) {
+    const apply = () => {
+      if (reducedMotion.matches) {
+        video.pause();
+        return;
+      }
+      video.preload = 'auto';
+      video.play().catch(() => undefined);
+    };
+    reducedMotion.addEventListener('change', apply);
+    apply();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-before-after]').forEach((figure) => {
+    const video = figure.querySelector('video');
+    const toggle = figure.querySelector<HTMLButtonElement>('[data-clip-toggle]');
+    if (!video || !toggle) return;
+    video.controls = false;
+    followLabels(figure, video);
+    setUpToggle(toggle, video);
+    followMotionPreference(video);
+  });
+</script>
 
 <style>
   .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
     max-width: 72rem;
     margin: 0 auto;
-    padding: 3rem 1.5rem 3.5rem;
+    padding: 2.5rem 1.5rem 3.5rem;
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 3rem;
+    }
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1rem;
+    color: var(--sl-color-white);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
   }
 
   h1 {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
     margin: 0;
     color: var(--sl-color-white);
-    font-size: clamp(2.75rem, 7vw, 4.5rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
   }
 
   .tagline {
-    max-width: 44rem;
-    margin: 1.25rem 0 2rem;
+    max-width: 40rem;
+    margin: 1rem 0 1.5rem;
     color: var(--sl-color-gray-2);
-    font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
     line-height: 1.5;
   }
 
@@ -88,9 +202,76 @@ const { copy } = Astro.props;
     background: var(--sl-color-accent-low);
   }
 
-  .formerly {
-    margin: 1.5rem 0 0;
+  .rename {
+    max-width: 40rem;
+    margin: 1.25rem 0 0;
     color: var(--sl-color-gray-3);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .clip {
+    position: relative;
+    margin: 0;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.4rem;
+    background: var(--sl-color-gray-6);
+  }
+
+  .labels {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+
+  .label {
+    padding: 0.25rem 0.6rem;
+    border: 2px solid var(--taxilane-sign-fg);
+    border-radius: 0.2rem;
+    background: var(--taxilane-sign-bg);
+    color: var(--taxilane-sign-fg);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .with {
+    border-color: var(--sl-color-accent);
+    background: var(--sl-color-accent);
+    color: var(--taxilane-on-mark);
+  }
+
+  .toggle {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.25rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .toggle:hover {
+    border-color: var(--sl-color-accent);
+  }
+
+  [data-state='without'] .with,
+  [data-state='with'] .without {
+    display: none;
   }
 </style>

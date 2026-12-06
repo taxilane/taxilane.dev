@@ -9,7 +9,10 @@ import Hero from './Hero.astro';
 import Install from './Install.astro';
 import LandingFooter from './LandingFooter.astro';
 import LandingHeader from './LandingHeader.astro';
+import Maker from './Maker.astro';
 import Problem from './Problem.astro';
+import Quickstart from './Quickstart.astro';
+import Requirements from './Requirements.astro';
 import Savings from './Savings.astro';
 import ThemeInit from './ThemeInit.astro';
 
@@ -57,15 +60,18 @@ const ogLocale = { en: 'en_US', es: 'es_ES' };
   <body>
     <LandingHeader locale={locale} copy={copy.header} />
     <main>
-      <Hero copy={copy.hero} />
+      <Hero locale={locale} copy={copy.hero} />
       <Centerline />
       <Problem copy={copy.problem} />
       <Features copy={copy.features} />
+      <Quickstart copy={copy.quickstart} copyLabel={copy.install.copy} copiedLabel={copy.install.copied} />
       <Savings copy={copy.savings} />
       <Centerline westbound />
       <Demo locale={locale} copy={copy.demo} />
       <Centerline nearPageEnd />
       <Install locale={locale} copy={copy.install} />
+      <Requirements copy={copy.requirements} copyLabel={copy.install.copy} copiedLabel={copy.install.copied} />
+      <Maker copy={copy.maker} />
     </main>
     <LandingFooter locale={locale} copy={copy.footer} />
   </body>
