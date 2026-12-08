@@ -62,14 +62,15 @@ const ogLocale = { en: 'en_US', es: 'es_ES' };
     <main>
       <Hero locale={locale} copy={copy.hero} />
       <Centerline />
+      <Install locale={locale} copy={copy.install} />
+      <Centerline westbound />
       <Problem copy={copy.problem} />
       <Features copy={copy.features} />
       <Quickstart copy={copy.quickstart} copyLabel={copy.install.copy} copiedLabel={copy.install.copied} />
       <Savings copy={copy.savings} />
-      <Centerline westbound />
+      <Centerline />
       <Demo locale={locale} copy={copy.demo} />
-      <Centerline nearPageEnd />
-      <Install locale={locale} copy={copy.install} />
+      <Centerline westbound nearPageEnd />
       <Requirements locale={locale} copy={copy.requirements} install={copy.install} />
       <Maker copy={copy.maker} />
     </main>
